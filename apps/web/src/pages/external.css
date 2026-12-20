@@ -1,0 +1,168 @@
+.ext-card {
+  margin-bottom: 20px;
+}
+.ext-platform-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ext-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 2px;
+  border: 1px solid #b58d52;
+  border-left: 3px solid var(--nwupl-crimson);
+  background: #f6ebd3;
+  color: #3a291a;
+  font-family: var(--font-brush);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.ext-platform-pill:hover {
+  background: var(--nwupl-crimson);
+  border-color: var(--nwupl-crimson);
+  color: #fff9ed;
+}
+
+.ext-hint {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.ext-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.ext-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0 8px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+.ext-results {
+  margin-top: 18px;
+}
+.ext-results-meta {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+}
+.ext-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ext-item-card {
+  border: 1.5px solid #c6af88;
+  border-left: 4.5px solid var(--nwupl-crimson);
+  border-radius: 3px;
+  padding: 16px 18px;
+  background: #fffdf7;
+  box-shadow: 0 2px 6px rgba(48, 32, 16, 0.05);
+}
+
+.ext-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ext-item-title {
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1711;
+  line-height: 1.45;
+}
+.ext-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ext-tags .ant-tag {
+  margin-inline-end: 0;
+}
+.ext-source-line {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.ext-primary-link {
+  color: var(--nwupl-crimson);
+  font-family: var(--font-brush);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ext-summary,
+.ext-case-body {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #211812;
+  background: #faf3e2;
+  padding: 12px 15px;
+  border-radius: 2px;
+  border: 1px solid #d9c5a2;
+}
+.ext-case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ext-case-body p {
+  margin: 0;
+}
+
+.ext-quick-links,
+.ext-case-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #d7c3a0;
+}
+
+.ext-quick-label {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.ext-mini-link {
+  font-family: var(--font-brush);
+  font-size: 13px;
+  font-weight: 700;
+  color: #784f17;
+  padding: 2px 10px;
+  border-radius: 2px;
+  border: 1px solid #c39d5c;
+  background: #f5e7c6;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+.ext-mini-link:hover {
+  background: var(--nwupl-crimson);
+  border-color: var(--nwupl-crimson);
+  color: #fff9ed;
+}

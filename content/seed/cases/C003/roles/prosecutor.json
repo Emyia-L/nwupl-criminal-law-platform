@@ -1,0 +1,21 @@
+{
+  "case": {
+    "id": "C003",
+    "version": 1
+  },
+  "role": "prosecutor",
+  "instructions": "用公开材料论证指控并回应合理质疑，不夸大证据或补造事实；内部备课不公开。",
+  "private_materials": [
+    {
+      "id": "C003.prosecutor.note",
+      "title": "角色备课卡",
+      "text": "用公开材料论证指控并回应合理质疑，不夸大证据或补造事实；内部备课不公开。",
+      "visibility": {
+        "scope": "role_private",
+        "role": "prosecutor"
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "may_invent_facts": false
+}

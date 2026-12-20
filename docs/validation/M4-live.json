@@ -1,0 +1,49 @@
+{
+  "task": "M4",
+  "checked_at": "2026-12-12T08:40:28.897381+00:00",
+  "engine": "model",
+  "cases": [
+    {
+      "name": "new-property",
+      "report_version": 1,
+      "case": {
+        "id": "f50d2cde-3d74-4cdc-8146-99f02ea5e9ca",
+        "version": 1
+      },
+      "sources": [
+        {
+          "id": "VIEW_PHONE",
+          "version": 1
+        },
+        {
+          "id": "CL266",
+          "version": 1
+        },
+        {
+          "id": "CL264",
+          "version": 1
+        }
+      ],
+      "facts": 3,
+      "citations": 2,
+      "questions": [
+        "Q.transfer"
+      ],
+      "checks": {
+        "candidates": true,
+        "traceable_facts": true,
+        "references": true,
+        "limited": true,
+        "citations_present": true,
+        "live_model_report": false
+      }
+    }
+  ],
+  "model": "deepseek-flash",
+  "provider_failure": {
+    "stage": "extract",
+    "message": "步骤未完成（MODEL_UNAVAILABLE）。可以重试或使用本地教学框架继续。"
+  },
+  "recovery_completed": true,
+  "passed": false
+}

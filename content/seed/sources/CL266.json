@@ -1,0 +1,31 @@
+{
+  "ref": {
+    "id": "CL266",
+    "version": 1
+  },
+  "title": "中华人民共和国刑法：第二百六十六条",
+  "kind": "statute",
+  "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_890f1333b6284c3cbb225c3cd2647c4b.html",
+  "published_on": "2020-12-26",
+  "effective_on": null,
+  "verified_on": "2026-12-09",
+  "verification": "pending_effect_check",
+  "consolidation_note": "已核对本条短引文；刑法转载标注2020年修正，不能当作2026年完整现行汇编。司法解释公布日期与网页发布时间不同。仅登记相关条款；效力、案发时点和地方标准待教师核验。",
+  "spans": [
+    {
+      "id": "CL266.s1",
+      "source": {
+        "id": "CL266",
+        "version": 1
+      },
+      "locator": "第二百六十六条",
+      "text": "诈骗公私财物，数额较大的",
+      "page": null
+    }
+  ],
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

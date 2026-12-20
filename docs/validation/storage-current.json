@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-12T12:13:36.595426+00:00",
+  "task": "storage_current",
+  "revision": "0009",
+  "status": "passed",
+  "checks": {
+    "migration_at_head": true,
+    "all_business_tables_present": true,
+    "all_seed_versions_present": true,
+    "seed_projections_present": true
+  },
+  "row_counts": {
+    "demo_users": 3,
+    "research_uploads": 0,
+    "content_versions": 165,
+    "content_links": 88,
+    "source_spans": 25,
+    "materials": 55,
+    "citation_links": 12,
+    "content_acceptances": 1,
+    "analysis_sessions": 14,
+    "analysis_revisions": 18,
+    "court_packs": 6,
+    "trial_sessions": 7,
+    "trial_events": 71,
+    "trial_checkpoints": 70,
+    "role_snapshots": 280,
+    "delivery_receipts": 7,
+    "evaluations": 3,
+    "evaluation_evidence": 12,
+    "learning_records": 33,
+    "course_editions": 2,
+    "import_runs": 8,
+    "runtime_spans": 91,
+    "interaction_sessions": 62,
+    "interaction_events": 401,
+    "interaction_commands": 244,
+    "event_cursors": 1884
+  },
+  "content_statuses": {
+    "draft": 2,
+    "pending_review": 163
+  },
+  "content_kinds": {
+    "source": 25,
+    "teacher_guide": 36,
+    "trial_package": 8,
+    "rubric_policy": 1,
+    "rubric": 2,
+    "case_variant": 1,
+    "case": 36,
+    "crime": 24,
+    "role_card": 32
+  },
+  "scope": "Read-only storage validation; historical task reports are preserved."
+}

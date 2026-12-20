@@ -1,0 +1,1053 @@
+{
+  "$defs": {
+    "Basis": {
+      "additionalProperties": false,
+      "properties": {
+        "entry": {
+          "$ref": "#/$defs/CatalogEntry"
+        },
+        "span": {
+          "$ref": "#/$defs/SourceSpan"
+        }
+      },
+      "required": [
+        "entry",
+        "span"
+      ],
+      "title": "Basis",
+      "type": "object"
+    },
+    "CandidateAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "crime_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Crime Id",
+          "type": "string"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/ElementAssessment"
+          },
+          "minItems": 1,
+          "title": "Elements",
+          "type": "array"
+        },
+        "counterarguments": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Counterarguments",
+          "type": "array"
+        },
+        "general_part_checks": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "General Part Checks",
+          "type": "array"
+        },
+        "conclusion": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Conclusion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "crime_id",
+        "elements",
+        "counterarguments",
+        "general_part_checks",
+        "conclusion"
+      ],
+      "title": "CandidateAnalysis",
+      "type": "object"
+    },
+    "CatalogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "statute",
+            "judicial_interpretation",
+            "commentary",
+            "course_material",
+            "official_case",
+            "synthetic_case",
+            "user_material"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "maxLength": 24000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "verification": {
+          "title": "Verification",
+          "type": "string"
+        },
+        "note": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        },
+        "published_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published On"
+        },
+        "effective_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective On"
+        },
+        "effective_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Until"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jurisdiction"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        },
+        "crime_names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Crime Names",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ref",
+        "title",
+        "category",
+        "filename",
+        "review",
+        "verification",
+        "note"
+      ],
+      "title": "CatalogEntry",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "span_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Span Id",
+          "type": "string"
+        },
+        "quoted_text": {
+          "anyOf": [
+            {
+              "maxLength": 24000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Text"
+        },
+        "claim": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "existence": {
+          "default": "unchecked",
+          "enum": [
+            "unchecked",
+            "verified",
+            "invalid"
+          ],
+          "title": "Existence",
+          "type": "string"
+        },
+        "support": {
+          "default": "unchecked",
+          "enum": [
+            "unchecked",
+            "supports",
+            "partial",
+            "unsupported"
+          ],
+          "title": "Support",
+          "type": "string"
+        }
+      },
+      "required": [
+        "span_id",
+        "claim"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ElementAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "insufficient",
+            "disputed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "fact_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "explanation": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "state",
+        "fact_ids",
+        "citations",
+        "explanation"
+      ],
+      "title": "ElementAssessment",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "explicit",
+            "disputed",
+            "missing",
+            "user_supplement",
+            "hypothesis"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "material_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Material Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "status"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "FactChange": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "before",
+        "after"
+      ],
+      "title": "FactChange",
+      "type": "object"
+    },
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "prompt": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "model": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "case",
+        "sources",
+        "prompt",
+        "model"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "Passage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "locator",
+        "text"
+      ],
+      "title": "Passage",
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "prompt"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "Report": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "parent_revision_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Revision Id"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/Fact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/CandidateAnalysis"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "changes": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Manifest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "framework": {
+          "enum": [
+            "four_elements",
+            "three_stages"
+          ],
+          "title": "Framework",
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "local",
+            "model"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Basis"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "limits": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limits",
+          "type": "array"
+        },
+        "questions_answered": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Questions Answered",
+          "type": "object"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "material_refs": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Material Refs",
+          "type": "array"
+        },
+        "parent_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Version"
+        },
+        "fact_changes": {
+          "items": {
+            "$ref": "#/$defs/FactChange"
+          },
+          "title": "Fact Changes",
+          "type": "array"
+        },
+        "general_issues": {
+          "items": {
+            "$ref": "#/$defs/ElementAssessment"
+          },
+          "title": "General Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ref",
+        "facts",
+        "candidates",
+        "assumptions",
+        "unresolved",
+        "changes",
+        "reason",
+        "framework",
+        "engine",
+        "evidence",
+        "limits",
+        "questions_answered",
+        "model_name",
+        "material_refs",
+        "parent_version",
+        "fact_changes",
+        "general_issues"
+      ],
+      "title": "Report",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "pending_review",
+            "published",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "RunStatus": {
+      "enum": [
+        "created",
+        "running",
+        "waiting_input",
+        "paused",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "SessionView": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "format": "uuid",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "analysis",
+            "trial"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "case": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pending_question_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Pending Question Ids",
+          "type": "array"
+        },
+        "checkpoint_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint Id"
+        }
+      },
+      "required": [
+        "session_id",
+        "kind",
+        "status",
+        "revision",
+        "case"
+      ],
+      "title": "SessionView",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "locator": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "urls": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Urls",
+          "type": "array"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "locator",
+        "text"
+      ],
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "preparation",
+        "opening",
+        "investigation",
+        "debate",
+        "closing",
+        "finished"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "session": {
+      "$ref": "#/$defs/SessionView"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Report"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "candidate_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Candidate Ids",
+      "type": "array"
+    },
+    "title": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "stage": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Stage",
+      "type": "string"
+    },
+    "engine": {
+      "enum": [
+        "local",
+        "model"
+      ],
+      "title": "Engine",
+      "type": "string"
+    },
+    "framework": {
+      "enum": [
+        "four_elements",
+        "three_stages"
+      ],
+      "title": "Framework",
+      "type": "string"
+    },
+    "manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "materials": {
+      "items": {
+        "$ref": "#/$defs/Passage"
+      },
+      "title": "Materials",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/Question"
+      },
+      "title": "Questions",
+      "type": "array"
+    },
+    "versions": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Versions",
+      "type": "array"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "cursor": {
+      "title": "Cursor",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session",
+    "title",
+    "stage",
+    "engine",
+    "framework",
+    "manifest",
+    "materials",
+    "facts",
+    "questions",
+    "versions",
+    "message",
+    "cursor"
+  ],
+  "title": "CaseView",
+  "type": "object"
+}

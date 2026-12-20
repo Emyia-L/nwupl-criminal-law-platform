@@ -1,0 +1,794 @@
+@import 'antd/dist/reset.css';
+
+:root {
+  --nwupl-crimson: #9e271e;
+  --nwupl-crimson-hover: #811d15;
+  --nwupl-crimson-soft: #f8ebe4;
+  --nwupl-crimson-border: #d59f94;
+  --nwupl-crimson-dark: #6c1711;
+  --nwupl-crimson-deep: #430d09;
+  --nwupl-divider-rose: rgba(212, 180, 128, 0.28);
+  --nwupl-gold: #d4a857;
+  --bg-canvas: #f3ead6;
+  --bg-surface: #fbf5e6;
+  --bg-paper-bright: #fffdf7;
+  --border-stone: #c6af88;
+  --border-hairline: #dfd0b4;
+  --ink-primary: #211812;
+  --ink-secondary: #584532;
+  --ink-muted: #7d6850;
+  --brand-primary: #9e271e;
+  --accent-jade: #9e271e;
+  --accent-gold: #b58536;
+  --font-brush: 'STKaiti', 'KaiTi', 'FangSong', 'Noto Serif SC', 'Songti SC', serif;
+  --font-codex: 'Noto Serif SC', 'Songti SC', 'STSong', 'Microsoft YaHei', serif;
+  --shadow-card: 0 2px 6px rgba(48, 32, 16, 0.07), 0 8px 22px rgba(48, 32, 16, 0.05);
+  --shadow-hover: 0 8px 24px rgba(130, 32, 22, 0.14), 0 2px 8px rgba(48, 32, 16, 0.08);
+
+  font-family: var(--font-codex);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Global Pale-Yellow Ancient Codex Paper Background with Laid Bamboo-Curtain Grain */
+body {
+  margin: 0;
+  min-width: 360px;
+  color: var(--ink-primary);
+  background-color: #f3ead6;
+  background-image:
+    radial-gradient(rgba(164, 128, 76, 0.12) 1px, transparent 0),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 108, 66, 0.032) 0px,
+      rgba(139, 108, 66, 0.032) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at 18% 12%, rgba(255, 251, 240, 0.65) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 88%, rgba(212, 185, 138, 0.32) 0%, transparent 60%);
+  background-size: 28px 28px, 100% 4px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--nwupl-crimson);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   UNIFIED ANCIENT CODEX CARDS, BUTTONS, INPUTS & SMALL TAGS
+   ========================================================= */
+
+/* Wusilan (乌丝栏) & Bamboo-Slip Card Frame */
+.ant-card {
+  border: 1.5px solid #bfa77f !important;
+  border-top: 3px solid var(--nwupl-crimson) !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, #faf2df 0%, #fdf8ec 46px, #fbf5e6 100%) !important;
+  box-shadow:
+    inset 0 0 0 3px #fbf5e6,
+    inset 0 0 0 4px rgba(158, 39, 30, 0.16),
+    var(--shadow-card) !important;
+}
+
+.ant-card-head {
+  border-bottom: 1px dashed #cbb58e !important;
+  min-height: 50px !important;
+}
+
+.ant-card-head-title {
+  color: #1f1711 !important;
+  font-family: var(--font-brush) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px;
+}
+
+/* Unified Classical Cinnabar / Bamboo / Pine-Ink Book-Stamp Small Tags (如个罪中的精讲、要点、理论、法条、案例) */
+.ant-tag {
+  font-family: var(--font-brush) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  border-radius: 2px !important;
+  padding: 1px 8px !important;
+  line-height: 20px !important;
+  background: #f5ead2 !important;
+  color: #3d2d1d !important;
+  border: 1px solid #bfa67d !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 252, 244, 0.55);
+}
+
+/* Cinnabar Vermilion Seal Tags (精讲 / 法条 / 核心签章) */
+.ant-tag-blue,
+.ant-tag-purple,
+.ant-tag-red,
+.ant-tag-volcano,
+.ant-tag-magenta,
+.codex-stamp-cinnabar {
+  background: #faebe6 !important;
+  color: #9e271e !important;
+  border: 1px solid rgba(158, 39, 30, 0.58) !important;
+}
+
+/* Aged Bamboo-Slip Ochre Tags (要点 / 案例 / 年份) */
+.ant-tag-cyan,
+.ant-tag-gold,
+.ant-tag-orange,
+.ant-tag-lime,
+.codex-stamp-bamboo {
+  background: #f5e7c6 !important;
+  color: #784f17 !important;
+  border: 1px solid #c39d5c !important;
+}
+
+/* Pine & Celadon Ink Tags (理论 / 规范) */
+.ant-tag-green,
+.ant-tag-geekblue,
+.codex-stamp-ink {
+  background: #e9eee5 !important;
+  color: #294533 !important;
+  border: 1px solid #8ea892 !important;
+}
+
+/* Classical Buttons & Inputs */
+.ant-btn {
+  font-family: var(--font-brush) !important;
+  letter-spacing: 0.8px;
+  border-radius: 2px !important;
+}
+
+.ant-btn-default {
+  background: #fdf8ec !important;
+  border-color: #bfa67e !important;
+  color: #2d2117 !important;
+}
+
+.ant-btn-default:hover {
+  border-color: #9e271e !important;
+  color: #9e271e !important;
+  background: #fffdf7 !important;
+}
+
+.ant-btn-primary:not(.ant-btn-background-ghost) {
+  background: linear-gradient(180deg, #ad2d22 0%, #891e16 100%) !important;
+  border-color: #6b150f !important;
+  color: #fff9ec !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 238, 205, 0.25), 0 2px 8px rgba(137, 30, 22, 0.22) !important;
+}
+
+.ant-btn-primary:not(.ant-btn-background-ghost):hover {
+  background: linear-gradient(180deg, #bf3428 0%, #9b231a 100%) !important;
+}
+
+.ant-tabs-tab {
+  font-family: var(--font-brush) !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   APP SHELL & OPENING REVEAL CHOREOGRAPHY
+   ========================================================= */
+.app-shell {
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* While fullscreen 3s Ancient Codex is displayed */
+.app-shell.shell-during-codex .sidebar {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+.app-shell.shell-during-codex .main-shell {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* As ancient book paper unfurls and Xiezhi leaps to bottom-right */
+.app-shell.shell-during-leap .sidebar {
+  opacity: 0.92;
+  transform: translateX(0);
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+    opacity 0.85s ease 0.35s;
+}
+.app-shell.shell-during-leap .main-shell {
+  opacity: 0.96;
+  transform: translateY(0);
+  transition:
+    opacity 0.95s ease 0.55s,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+
+.app-shell.shell-revealed .sidebar,
+.app-shell.shell-revealed .main-shell {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+/* =========================================================
+   BAMBOO-SLIP & LACQUER CINNABAR LEFT SIDEBAR (竹简书目栏)
+   ========================================================= */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #291c14;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(218, 182, 122, 0.04) 0px,
+      rgba(218, 182, 122, 0.04) 28px,
+      rgba(0, 0, 0, 0.14) 28px,
+      rgba(0, 0, 0, 0.14) 30px
+    ),
+    radial-gradient(circle at 30% 0%, rgba(179, 44, 34, 0.34) 0%, transparent 48%),
+    linear-gradient(180deg, #3b1d17 0%, #271611 54%, #190e0a 100%);
+  color: #f3e6cf;
+  padding: 22px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  border-right: 2.5px solid #9e271e;
+  box-shadow: 4px 0 22px rgba(28, 16, 10, 0.24);
+  z-index: 20;
+}
+
+.sidebar-xiezhi-bg {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 18px;
+  color: #fff8eb;
+  border-bottom: 1px dashed rgba(212, 168, 87, 0.38);
+  margin-bottom: 12px;
+}
+
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fbf4e4;
+  padding: 3px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 1.5px #d4a857;
+  flex-shrink: 0;
+}
+
+.brand-copy span {
+  display: block;
+  font-family: var(--font-brush);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #fff8ea;
+  line-height: 1.15;
+}
+
+.brand-copy small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #dfc599;
+}
+
+.sidebar-label {
+  padding: 4px 10px 10px;
+  font-family: var(--font-brush);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #d4a857;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* Individual Bamboo Slip Nav Item */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 2px;
+  font-family: var(--font-brush);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #efe1c6;
+  background: rgba(255, 245, 224, 0.04);
+  border: 1px solid rgba(212, 168, 87, 0.16);
+  border-left: 3px solid rgba(212, 168, 87, 0.35);
+  transition: all 0.16s ease;
+}
+
+.nav-item:hover {
+  background: rgba(212, 168, 87, 0.14);
+  border-color: rgba(212, 168, 87, 0.45);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, #9e271e 0%, #6f1912 100%);
+  color: #fff9ec;
+  border-color: #d4a857;
+  border-left: 4px solid #f0ca7d;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.nav-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  border: 1px solid rgba(212, 168, 87, 0.42);
+  background: rgba(20, 12, 8, 0.42);
+  font-family: var(--font-brush);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e7c684;
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-mark {
+  background: #f5e6c4;
+  border-color: #fff4da;
+  color: #8f1d15;
+}
+
+.nav-invite-pill {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: #d4382c;
+  border: 1px solid #f4d08a;
+  color: #fffdf7;
+  font-size: 11px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 14px 8px 2px;
+  border-top: 1px dashed rgba(212, 168, 87, 0.35);
+}
+
+.sidebar-xiezhi-seal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.sidebar-xiezhi-seal img {
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  background: #faf1dc;
+  padding: 2px;
+  border: 1.5px solid #b3271d;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.sidebar-xiezhi-seal span {
+  display: block;
+  font-size: 11px;
+  color: #dfba74;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.sidebar-footer strong {
+  display: block;
+  font-family: var(--font-brush);
+  color: #fbf0da;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.sidebar-footer p {
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 6px 0 8px;
+  color: #cbb596;
+}
+
+.version-label {
+  font-size: 9.5px;
+  color: #a99172;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================================
+   ANCIENT CODEX TOPBAR & MAIN WORKSPACE
+   ========================================================= */
+.main-shell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  min-height: 58px;
+  padding: 8px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 3px solid var(--nwupl-crimson);
+  border-bottom: 1.5px solid #c6af88;
+  background: rgba(247, 238, 217, 0.94);
+  backdrop-filter: blur(8px);
+  font-size: 13.5px;
+}
+
+.topbar-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.topbar-seal {
+  display: inline-grid;
+  place-items: center;
+  padding: 1px 7px;
+  margin-right: 9px;
+  border-radius: 2px;
+  background: var(--nwupl-crimson);
+  border: 1px solid #6b150f;
+  color: #fff8eb;
+  font-family: var(--font-brush);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.topbar-school {
+  color: #1f1711;
+  font-family: var(--font-brush);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.topbar strong {
+  font-family: var(--font-brush);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nwupl-crimson);
+}
+
+.breadcrumb-divider {
+  margin: 0 9px;
+  color: #a99271;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.pending-notice {
+  padding: 3px 11px;
+  border-radius: 2px;
+  background: #faebe6;
+  border: 1px solid #b3271d;
+  color: #9e271e;
+  font-family: var(--font-brush);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-badge,
+.guest-slip {
+  padding: 3px 11px;
+  border-radius: 2px;
+  background: #efe2c4;
+  border: 1px solid #c3ab82;
+  color: #36281b;
+  font-family: var(--font-brush);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.topbar-codex-btn {
+  padding: 4px 14px;
+  border: 1.5px solid #9e271e;
+  border-radius: 2px;
+  background: #fdf8ec;
+  color: #9e271e;
+  font-family: var(--font-brush);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.topbar-codex-btn:hover {
+  background: #f5e6c8;
+}
+
+.topbar-codex-btn.primary {
+  background: #9e271e;
+  color: #fff9ec;
+}
+
+.topbar-codex-btn.primary:hover {
+  background: #b52f24;
+}
+
+.codex-loading-tip {
+  padding: 48px 20px;
+  text-align: center;
+  font-family: var(--font-brush);
+  font-size: 18px;
+  color: #5b4632;
+}
+
+main {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 32px 24px;
+  outline: none;
+  flex: 1;
+}
+
+main h1 {
+  position: relative;
+  font-family: var(--font-brush);
+  font-size: 29px;
+  font-weight: 700;
+  color: #1f1711;
+  letter-spacing: 2px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #c6af88;
+}
+
+main h1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 78px;
+  height: 3px;
+  background: var(--nwupl-crimson);
+}
+
+.quiet {
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+.status-line strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #2e5e38;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #bba88b;
+  border-radius: 50%;
+}
+.dot.ready {
+  background: #2e5e38;
+}
+
+/* Classical Codex Colophon Footer */
+.page-footer {
+  margin-top: 36px;
+  padding: 15px 22px;
+  border-radius: 3px;
+  background: #291c14;
+  border: 1px solid #59412d;
+  border-top: 3px solid #9e271e;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #e6d5b8;
+}
+.page-footer a {
+  color: #f0ca7d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.module-placeholder {
+  margin-top: 24px;
+  padding: 34px 10px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 260px;
+  background: #fffdf7;
+  color: var(--nwupl-crimson);
+  padding: 12px;
+  z-index: 999;
+  border: 1px solid var(--nwupl-crimson);
+}
+.skip-link:focus {
+  top: 10px;
+}
+
+.session-check {
+  max-width: 1150px;
+}
+.session-check > .ant-card,
+.session-check > .ant-alert {
+  margin-top: 18px;
+}
+.session-controls {
+  margin: 20px 0;
+}
+.session-id {
+  overflow-wrap: anywhere;
+}
+.session-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.session-grid li {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.content-page > .ant-card,
+.content-page > .ant-alert {
+  margin: 18px 0;
+}
+.content-page p,
+.content-reader li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+.assignment-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1180px) {
+  .app-shell {
+    grid-template-columns: 214px minmax(0, 1fr);
+  }
+  main {
+    padding: 22px 22px 20px;
+  }
+  .topbar {
+    padding: 8px 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    display: block;
+  }
+  .sidebar {
+    min-height: auto;
+    height: auto;
+    position: static;
+    padding: 14px 16px 10px;
+  }
+  .brand {
+    padding: 0 0 12px;
+    margin-bottom: 8px;
+  }
+  .brand-emblem {
+    width: 36px;
+    height: 36px;
+  }
+  .sidebar-label,
+  .sidebar-footer {
+    display: none;
+  }
+  .sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    gap: 6px;
+  }
+  .nav-item {
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .nav-mark {
+    display: none;
+  }
+  .topbar {
+    padding: 8px 16px;
+  }
+  main {
+    padding: 18px 16px 16px;
+  }
+  .session-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

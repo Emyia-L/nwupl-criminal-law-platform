@@ -1,0 +1,11 @@
+.research-page { max-width: 1040px; margin: auto; }
+.research-page .ant-card { margin: 16px 0; }
+.research-page label { display: grid; gap: 5px; margin: 8px 0 14px; min-width: 0; }
+.research-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+.research-page input[type=date] { border: 1px solid #ccc; border-radius: 6px; padding: 5px 10px; }
+.research-page article { border-bottom: 1px solid #ddd; padding: 12px 0; }
+.research-page details { margin: 10px 0; }
+.research-page summary { cursor: pointer; }
+.source-meta { color: #4d5855; }
+.research-page blockquote { margin: 10px 0; padding: 10px 16px; border-left: 3px solid #388172; background: #f3f7f5; white-space: pre-wrap; }
+.research-page article, .research-page details { overflow-wrap: anywhere; }

@@ -1,0 +1,460 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "span": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "maxLength": 24000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "kind": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "applicability": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Applicability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "span",
+        "title",
+        "kind",
+        "applicability"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Levels": {
+      "additionalProperties": false,
+      "properties": {
+        "intro": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Intro",
+          "type": "string"
+        },
+        "review": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Review",
+          "type": "string"
+        },
+        "advanced": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Advanced",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intro",
+        "review",
+        "advanced"
+      ],
+      "title": "Levels",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "course_note": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Course Note",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "levels": {
+          "$ref": "#/$defs/Levels"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "course_note",
+        "source_ids",
+        "levels"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Problem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "point_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Point Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "choice",
+            "source",
+            "argument"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "choices": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Choices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "point_id",
+        "kind",
+        "prompt",
+        "choices"
+      ],
+      "title": "Problem",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "pending_review",
+            "published",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "locator": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "urls": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Urls",
+          "type": "array"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "locator",
+        "text"
+      ],
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ref": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "name": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "chapter": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Chapter",
+      "type": "string"
+    },
+    "source_refs": {
+      "items": {
+        "$ref": "#/$defs/VersionRef"
+      },
+      "title": "Source Refs",
+      "type": "array"
+    },
+    "knowledge_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Knowledge Ids",
+      "type": "array"
+    },
+    "related_crime_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Related Crime Ids",
+      "type": "array"
+    },
+    "review": {
+      "$ref": "#/$defs/Review"
+    },
+    "edition": {
+      "title": "Edition",
+      "type": "integer"
+    },
+    "case_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "case_version": {
+      "title": "Case Version",
+      "type": "integer"
+    },
+    "overview": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Overview",
+      "type": "string"
+    },
+    "elements": {
+      "additionalProperties": {
+        "maxLength": 24000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Elements",
+      "type": "object"
+    },
+    "penalty": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Penalty",
+      "type": "string"
+    },
+    "general": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "General",
+      "type": "string"
+    },
+    "pitfall": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Pitfall",
+      "type": "string"
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/Point"
+      },
+      "title": "Points",
+      "type": "array"
+    },
+    "questions": {
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_.:-]*$": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100,
+        "minLength": 1
+      },
+      "title": "Questions",
+      "type": "object"
+    },
+    "exercises": {
+      "items": {
+        "$ref": "#/$defs/Problem"
+      },
+      "title": "Exercises",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ref",
+    "name",
+    "chapter",
+    "source_refs",
+    "edition",
+    "case_id",
+    "case_version",
+    "overview",
+    "elements",
+    "penalty",
+    "general",
+    "pitfall",
+    "points",
+    "questions",
+    "exercises",
+    "evidence"
+  ],
+  "title": "Card",
+  "type": "object"
+}

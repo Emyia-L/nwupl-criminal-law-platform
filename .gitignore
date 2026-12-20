@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+var/
+*.egg-info/
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.tsbuildinfo
+/deploy/server.env
+
+# Local tools, original reference files and credentials
+.ruff_cache/
+*.pem
+*.key
+/刑法分论智能体/
+/刑法分论智能体.zip

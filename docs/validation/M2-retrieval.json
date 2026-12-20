@@ -1,0 +1,120 @@
+{
+  "corpus": "教师可见的 5 份登记法源、3 个合成案例的公开材料。",
+  "documents": 8,
+  "passages": 15,
+  "positive_queries": 8,
+  "hit_at_1": 0.875,
+  "hit_at_3": 1.0,
+  "mrr_at_3": 0.9375,
+  "passed": true,
+  "queries": [
+    {
+      "query": "刑法第264条",
+      "mode": "auto",
+      "expected": "CL264.s1",
+      "top3": [
+        "CL264.s1"
+      ],
+      "rank": 1,
+      "passed": true
+    },
+    {
+      "query": "诈骗罪",
+      "mode": "exact",
+      "expected": "CL266.s1",
+      "top3": [
+        "CL266.s1",
+        "case.14b66788bb37f7c1e5e61c6fc22dfca9bd39359504a5a7fdccc3766684934201",
+        "case.476c432e8a36d49ac9232758095a16c99f90ce6434c690cd9a932c728f0a5aea"
+      ],
+      "rank": 1,
+      "passed": true
+    },
+    {
+      "query": "VIEW_PHONE.json",
+      "mode": "exact",
+      "expected": "VIEW_PHONE.s1",
+      "top3": [
+        "VIEW_PHONE.s1"
+      ],
+      "rank": 1,
+      "passed": true
+    },
+    {
+      "query": "借打电话把手机拿走应当如何定性",
+      "mode": "hybrid",
+      "expected": "VIEW_PHONE.s1",
+      "top3": [
+        "VIEW_PHONE.s1",
+        "case.14b66788bb37f7c1e5e61c6fc22dfca9bd39359504a5a7fdccc3766684934201",
+        "case.93185bebdb7cfdf1756771becd6c0d4fa70a63e1881c5f5d37dc338bb9bb79e2"
+      ],
+      "rank": 1,
+      "passed": true
+    },
+    {
+      "query": "各省诈骗案件的金额标准是否有地区差别",
+      "mode": "hybrid",
+      "expected": "JI_FRAUD.s1",
+      "top3": [
+        "JI_FRAUD.s1",
+        "case.98bf8782cc829fad6f01cb455134ce8a96de688da93fd64c2f8e044e69e23772",
+        "CL266.s1"
+      ],
+      "rank": 1,
+      "passed": true
+    },
+    {
+      "query": "有人偷偷拿走别人的财物，应当查哪条刑法",
+      "mode": "hybrid",
+      "expected": "CL264.s1",
+      "top3": [
+        "case.a143c99193252abb54a1589c7855bd909d141e46c81131373579c2da8fb09357",
+        "CL264.s1",
+        "case.14b66788bb37f7c1e5e61c6fc22dfca9bd39359504a5a7fdccc3766684934201"
+      ],
+      "rank": 2,
+      "passed": true
+    },
+    {
+      "query": "受骗后交出了财物，查哪个条文",
+      "mode": "hybrid",
+      "expected": "CL266.s1",
+      "top3": [
+        "CL266.s1",
+        "case.93185bebdb7cfdf1756771becd6c0d4fa70a63e1881c5f5d37dc338bb9bb79e2",
+        "case.0e9e4fa4304fa64ae447d7c9dbb8fe3edc878b440111906ea0dd5d7ce220491b"
+      ],
+      "rank": 1,
+      "passed": true
+    },
+    {
+      "query": "各地办理盗窃案件能否考虑本地区经济发展状况",
+      "mode": "hybrid",
+      "expected": "JI_THEFT.s1",
+      "top3": [
+        "JI_THEFT.s1",
+        "JI_FRAUD.s1",
+        "case.67fd0b9ae17c2786952f9c4d30e02be367dbb9dfbc091b6a56fa3373e526f99c"
+      ],
+      "rank": 1,
+      "passed": true
+    },
+    {
+      "query": "刑法第9999条",
+      "mode": "exact",
+      "expected": null,
+      "top3": [],
+      "rank": null,
+      "passed": true
+    },
+    {
+      "query": "不存在的讲义.pdf",
+      "mode": "auto",
+      "expected": null,
+      "top3": [],
+      "rank": null,
+      "passed": true
+    }
+  ]
+}

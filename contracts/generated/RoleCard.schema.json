@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "Access": {
+      "enum": [
+        "public",
+        "role_private",
+        "teacher_private"
+      ],
+      "title": "Access",
+      "type": "string"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "origin": {
+          "enum": [
+            "synthetic",
+            "official_source",
+            "user_supplied"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "text",
+        "visibility",
+        "origin"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    },
+    "Visibility": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/Access"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "title": "Visibility",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "role": {
+      "$ref": "#/$defs/Role"
+    },
+    "instructions": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Instructions",
+      "type": "string"
+    },
+    "private_materials": {
+      "items": {
+        "$ref": "#/$defs/Material"
+      },
+      "title": "Private Materials",
+      "type": "array"
+    },
+    "may_invent_facts": {
+      "const": false,
+      "default": false,
+      "title": "May Invent Facts",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "case",
+    "role",
+    "instructions",
+    "private_materials"
+  ],
+  "title": "RoleCard",
+  "type": "object"
+}

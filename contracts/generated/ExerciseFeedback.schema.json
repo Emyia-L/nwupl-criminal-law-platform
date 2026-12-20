@@ -1,0 +1,67 @@
+{
+  "$defs": {
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": {
+      "format": "uuid",
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "exercise": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "feedback": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Feedback",
+      "type": "string"
+    },
+    "knowledge_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Knowledge Ids",
+      "type": "array"
+    },
+    "revealed": {
+      "title": "Revealed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "attempt_id",
+    "exercise",
+    "feedback",
+    "knowledge_ids",
+    "revealed"
+  ],
+  "title": "ExerciseFeedback",
+  "type": "object"
+}

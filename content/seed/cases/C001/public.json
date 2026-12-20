@@ -1,0 +1,93 @@
+{
+  "ref": {
+    "id": "C001",
+    "version": 1
+  },
+  "title": "手机取走情形：基础分析",
+  "origin": "synthetic",
+  "background": "本案及全部证据均为合成教学材料。2025年某日，28岁的张某在办公休息区取走同事李某放在桌上的手机，未取得李某同意。李某很快发现并报失。地区尚未指定；不要求给出确定量刑。",
+  "crime_ids": [
+    "CR01"
+  ],
+  "materials": [
+    {
+      "id": "C001.M1",
+      "title": "场景摘要",
+      "text": "李某将手机放在桌上后短暂离开；张某拿走手机。未出现暴力、威胁或向李某提出交付请求的记载。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    },
+    {
+      "id": "C001.M2",
+      "title": "合成影像摘要",
+      "text": "影像显示张某把桌上手机放入口袋后离开。影像无声音，不能直接证明张某当时内心想法。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    },
+    {
+      "id": "C001.M3",
+      "title": "张某陈述摘要",
+      "text": "张某事后称只是临时借用，但承认没有询问李某。材料没有可靠记载其返还安排。该陈述真实性待分析。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    },
+    {
+      "id": "C001.M4",
+      "title": "合成价值材料",
+      "text": "教学设定手机案发时价值为人民币6000元。该设定不是实际价格鉴定；正式适用仍核对证明方式、地区和日期。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "facts": [
+    {
+      "id": "C001.F1",
+      "text": "李某将手机放在桌上后短暂离开；张某拿走手机。未出现暴力、威胁或向李某提出交付请求的记载。",
+      "status": "explicit",
+      "material_ids": [
+        "C001.M1"
+      ]
+    },
+    {
+      "id": "C001.F2",
+      "text": "影像显示张某把桌上手机放入口袋后离开。影像无声音，不能直接证明张某当时内心想法。",
+      "status": "explicit",
+      "material_ids": [
+        "C001.M2"
+      ]
+    },
+    {
+      "id": "C001.F3",
+      "text": "张某事后称只是临时借用，但承认没有询问李某。材料没有可靠记载其返还安排。该陈述真实性待分析。",
+      "status": "disputed",
+      "material_ids": [
+        "C001.M3"
+      ]
+    },
+    {
+      "id": "C001.F4",
+      "text": "教学设定手机案发时价值为人民币6000元。该设定不是实际价格鉴定；正式适用仍核对证明方式、地区和日期。",
+      "status": "explicit",
+      "material_ids": [
+        "C001.M4"
+      ]
+    }
+  ],
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "task": "M3",
+  "checked_at": "2026-12-12T08:10:15.451466+00:00",
+  "edition": 1,
+  "review": "pending_review",
+  "scope": "live_model_and_http",
+  "checks": {
+    "card_has_points_and_exercises": true,
+    "answer_key_withheld": true,
+    "student_review_denied": true,
+    "comparison_has_evidence": true,
+    "live_model_selected_expected_topic": false,
+    "live_guidance_starts_hidden": true
+  },
+  "passed": false,
+  "http_status": 200,
+  "routing": "local_retrieval",
+  "error_code": null
+}

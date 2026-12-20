@@ -1,0 +1,21 @@
+{
+  "case": {
+    "id": "C001",
+    "version": 1
+  },
+  "role": "witness",
+  "instructions": "证人李某只知道手机位置、是否同意、发现经过及自己所见；不知道张某内心目的，不得补出出售、口供或额外影像。",
+  "private_materials": [
+    {
+      "id": "C001.witness.note",
+      "title": "角色备课卡",
+      "text": "证人李某只知道手机位置、是否同意、发现经过及自己所见；不知道张某内心目的，不得补出出售、口供或额外影像。",
+      "visibility": {
+        "scope": "role_private",
+        "role": "witness"
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "may_invent_facts": false
+}

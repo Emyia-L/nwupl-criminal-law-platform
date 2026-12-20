@@ -1,0 +1,24 @@
+{
+  "task": "T009",
+  "checked_at": "2026-12-09T06:38:28.085693+00:00",
+  "mode": "real_http_and_sse",
+  "session_id": "19f148e9-d8d6-4449-99df-b013b375281d",
+  "status": "passed",
+  "checks": {
+    "create_idempotency": true,
+    "idempotency_conflict_409": true,
+    "input_accepted_202": true,
+    "sse_uses_opaque_cursor": true,
+    "disconnect_does_not_cancel": true,
+    "submitted_input_persisted": true,
+    "cannot_answer_accepted": true,
+    "last_event_id_replays_only_later_events": true,
+    "terminal_state_and_two_submissions": true,
+    "http_input_not_reexecuted_by_sse": true,
+    "other_identity_hidden_404": true,
+    "invalid_cursor_410_before_stream": true,
+    "stale_revision_409": true,
+    "terminal_reconnect_does_not_repeat_events": true
+  },
+  "scope": "Development transport probe; no legal analysis or courtroom workflow/model executed."
+}

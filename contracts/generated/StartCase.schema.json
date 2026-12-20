@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VersionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "text": {
+      "anyOf": [
+        {
+          "maxLength": 24000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text"
+    },
+    "material_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Material Ids",
+      "type": "array"
+    },
+    "mode": {
+      "default": "guided",
+      "enum": [
+        "guided",
+        "direct"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "upload_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Upload Ids",
+      "type": "array"
+    },
+    "framework": {
+      "default": "four_elements",
+      "enum": [
+        "four_elements",
+        "three_stages"
+      ],
+      "title": "Framework",
+      "type": "string"
+    },
+    "engine": {
+      "default": "model",
+      "enum": [
+        "local",
+        "model"
+      ],
+      "title": "Engine",
+      "type": "string"
+    }
+  },
+  "title": "StartCase",
+  "type": "object"
+}

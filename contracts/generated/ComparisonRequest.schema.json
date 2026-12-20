@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "crime_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "title": "Crime Ids",
+      "type": "array"
+    },
+    "depth": {
+      "default": "review",
+      "enum": [
+        "intro",
+        "review",
+        "advanced"
+      ],
+      "title": "Depth",
+      "type": "string"
+    }
+  },
+  "required": [
+    "crime_ids"
+  ],
+  "title": "ComparisonRequest",
+  "type": "object"
+}

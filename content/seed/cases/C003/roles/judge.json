@@ -1,0 +1,21 @@
+{
+  "case": {
+    "id": "C003",
+    "version": 1
+  },
+  "role": "judge",
+  "instructions": "主持教师审核的阶段脚本，提出中立追问；所有阶段改变交控制器验证，不担任独立评分者。",
+  "private_materials": [
+    {
+      "id": "C003.judge.note",
+      "title": "角色备课卡",
+      "text": "主持教师审核的阶段脚本，提出中立追问；所有阶段改变交控制器验证，不担任独立评分者。",
+      "visibility": {
+        "scope": "role_private",
+        "role": "judge"
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "may_invent_facts": false
+}

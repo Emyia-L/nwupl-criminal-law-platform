@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.0",
+  "created_on": "2026-12-09",
+  "synthetic": true,
+  "review_status": "pending_review",
+  "teacher_reviewer": null,
+  "cases": [
+    "C001",
+    "C002",
+    "C003"
+  ],
+  "sources": [
+    "CL264",
+    "CL266",
+    "JI_THEFT",
+    "JI_FRAUD",
+    "VIEW_PHONE"
+  ],
+  "crimes": [
+    "CR01",
+    "CR02"
+  ],
+  "publication_allowed": false,
+  "note": "已作结构和来源初核；尚无教师签署，不得标记已审核或正式发布。"
+}

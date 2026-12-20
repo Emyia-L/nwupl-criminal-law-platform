@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "operation": {
+      "enum": [
+        "pause",
+        "continue",
+        "cancel",
+        "retry",
+        "use_local"
+      ],
+      "title": "Operation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "operation"
+  ],
+  "title": "AnalysisCommand",
+  "type": "object"
+}

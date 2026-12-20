@@ -1,0 +1,49 @@
+name: nwupl-classroom
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: classroom
+      POSTGRES_DB: classroom
+      POSTGRES_PASSWORD: ${CLASSROOM_DB_PASSWORD:?请设置服务器专用数据库口令}
+    volumes:
+      - classroom_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U classroom -d classroom"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://classroom:${CLASSROOM_DB_PASSWORD}@db:5432/classroom
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.llm.ustc.edu.cn/v1}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-flash}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-ec", "alembic upgrade head && python -m tools.import_seed && python -m tools.material_library import && exec uvicorn apps.api.app.main:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/ready', timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      retries: 20
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CLASSROOM_PORT:-18080}:80"
+volumes:
+  classroom_data:

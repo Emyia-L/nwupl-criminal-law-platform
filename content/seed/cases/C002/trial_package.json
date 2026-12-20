@@ -1,0 +1,136 @@
+{
+  "ref": {
+    "id": "C002.trial",
+    "version": 1
+  },
+  "case": {
+    "id": "C002",
+    "version": 1
+  },
+  "public_material_ids": [
+    "C002.M1",
+    "C002.M2"
+  ],
+  "role_card_refs": {
+    "judge": {
+      "id": "C002.judge",
+      "version": 1
+    },
+    "prosecutor": {
+      "id": "C002.prosecutor",
+      "version": 1
+    },
+    "defender": {
+      "id": "C002.defender",
+      "version": 1
+    },
+    "witness": {
+      "id": "C002.witness",
+      "version": 1
+    }
+  },
+  "source_refs": [
+    {
+      "id": "CL264",
+      "version": 1
+    },
+    {
+      "id": "CL266",
+      "version": 1
+    },
+    {
+      "id": "JI_THEFT",
+      "version": 1
+    },
+    {
+      "id": "JI_FRAUD",
+      "version": 1
+    },
+    {
+      "id": "VIEW_PHONE",
+      "version": 1
+    }
+  ],
+  "rubric": {
+    "id": "RUBRIC.core",
+    "version": 1
+  },
+  "stages": [
+    {
+      "stage": "preparation",
+      "allowed_roles": [
+        "judge"
+      ],
+      "allowed_actions": [
+        "speak"
+      ],
+      "max_turns": 2,
+      "completion": "确认角色与材料范围"
+    },
+    {
+      "stage": "opening",
+      "allowed_roles": [
+        "judge",
+        "prosecutor",
+        "defender"
+      ],
+      "allowed_actions": [
+        "speak",
+        "request_stage"
+      ],
+      "max_turns": 6,
+      "completion": "完成双方初步主张"
+    },
+    {
+      "stage": "investigation",
+      "allowed_roles": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "allowed_actions": [
+        "speak",
+        "ask_witness",
+        "answer",
+        "present_material",
+        "request_stage"
+      ],
+      "max_turns": 12,
+      "completion": "至少一次材料核对和证人问答，或记录材料不足"
+    },
+    {
+      "stage": "debate",
+      "allowed_roles": [
+        "judge",
+        "prosecutor",
+        "defender"
+      ],
+      "allowed_actions": [
+        "speak",
+        "request_stage"
+      ],
+      "max_turns": 8,
+      "completion": "双方回应核心争点；无需达成共识"
+    },
+    {
+      "stage": "closing",
+      "allowed_roles": [
+        "judge",
+        "prosecutor",
+        "defender"
+      ],
+      "allowed_actions": [
+        "speak",
+        "request_stage"
+      ],
+      "max_turns": 4,
+      "completion": "记录双方总结与未解决问题，转独立复盘"
+    }
+  ],
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

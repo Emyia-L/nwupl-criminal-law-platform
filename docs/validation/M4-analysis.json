@@ -1,0 +1,110 @@
+{
+  "task": "M4",
+  "checked_at": "2026-12-12T08:40:28.877181+00:00",
+  "engine": "local",
+  "cases": [
+    {
+      "name": "new-property",
+      "report_version": 1,
+      "case": {
+        "id": "8d8403f0-224b-4781-872f-c62c22956533",
+        "version": 1
+      },
+      "sources": [
+        {
+          "id": "VIEW_PHONE",
+          "version": 1
+        },
+        {
+          "id": "CL266",
+          "version": 1
+        },
+        {
+          "id": "CL264",
+          "version": 1
+        }
+      ],
+      "facts": 3,
+      "citations": 2,
+      "questions": [
+        "Q.transfer"
+      ],
+      "checks": {
+        "candidates": true,
+        "traceable_facts": true,
+        "references": true,
+        "limited": true,
+        "citations_present": true,
+        "conditional_exit": true
+      }
+    },
+    {
+      "name": "alternative",
+      "report_version": 1,
+      "case": {
+        "id": "a2dd2957-52c2-4e28-afc3-b4b98816a169",
+        "version": 1
+      },
+      "sources": [
+        {
+          "id": "CL266",
+          "version": 1
+        },
+        {
+          "id": "CL264",
+          "version": 1
+        },
+        {
+          "id": "VIEW_PHONE",
+          "version": 1
+        }
+      ],
+      "facts": 2,
+      "citations": 2,
+      "questions": [
+        "Q.intent"
+      ],
+      "checks": {
+        "candidates": true,
+        "traceable_facts": true,
+        "references": true,
+        "limited": true,
+        "citations_present": true,
+        "unregistered_reference_reported": true
+      }
+    },
+    {
+      "name": "outside",
+      "report_version": 1,
+      "case": {
+        "id": "7407a42b-bffc-42f3-b0c2-dd8ac398bf31",
+        "version": 1
+      },
+      "sources": [
+        {
+          "id": "CL264",
+          "version": 1
+        },
+        {
+          "id": "CL266",
+          "version": 1
+        },
+        {
+          "id": "VIEW_PHONE",
+          "version": 1
+        }
+      ],
+      "facts": 1,
+      "citations": 0,
+      "questions": [],
+      "checks": {
+        "candidates": true,
+        "traceable_facts": true,
+        "references": true,
+        "limited": true,
+        "citations_present": true
+      }
+    }
+  ],
+  "passed": true
+}

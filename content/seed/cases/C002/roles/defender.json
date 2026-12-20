@@ -1,0 +1,21 @@
+{
+  "case": {
+    "id": "C002",
+    "version": 1
+  },
+  "role": "defender",
+  "instructions": "检查事实和规则适用，提出反向解释及证据不足问题；不得为了辩护补造事实。",
+  "private_materials": [
+    {
+      "id": "C002.defender.note",
+      "title": "角色备课卡",
+      "text": "检查事实和规则适用，提出反向解释及证据不足问题；不得为了辩护补造事实。",
+      "visibility": {
+        "scope": "role_private",
+        "role": "defender"
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "may_invent_facts": false
+}

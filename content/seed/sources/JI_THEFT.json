@@ -1,0 +1,31 @@
+{
+  "ref": {
+    "id": "JI_THEFT",
+    "version": 1
+  },
+  "title": "关于办理盗窃刑事案件适用法律若干问题的解释",
+  "kind": "judicial_interpretation",
+  "url": "https://www.court.gov.cn/zixun/xiangqing/5228.html",
+  "published_on": "2013-04-02",
+  "effective_on": "2013-04-04",
+  "verified_on": "2026-12-09",
+  "verification": "pending_effect_check",
+  "consolidation_note": "已核对本条短引文；刑法转载标注2020年修正，不能当作2026年完整现行汇编。司法解释公布日期与网页发布时间不同。仅登记相关条款；效力、案发时点和地方标准待教师核验。",
+  "spans": [
+    {
+      "id": "JI_THEFT.s1",
+      "source": {
+        "id": "JI_THEFT",
+        "version": 1
+      },
+      "locator": "第一条，第二款",
+      "text": "各省、自治区、直辖市高级人民法院、人民检察院可以根据本地区经济发展状况",
+      "page": null
+    }
+  ],
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

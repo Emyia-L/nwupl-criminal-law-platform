@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-12T12:14:29.799846+00:00",
+  "checks": {
+    "matrix": true,
+    "expanded_analysis": true,
+    "training_completed": true,
+    "evidence": true,
+    "revisit": true,
+    "analysis_docx": true,
+    "trial_docx": true,
+    "review_docx": true
+  },
+  "matrix": {
+    "crimes": 24,
+    "comparisons": 8,
+    "exercises": 72,
+    "cases": 36,
+    "court_cases": 8
+  },
+  "review_status": "pending_review",
+  "trial_id": "d2e12478-5cec-4cfc-ac22-72549550ea29",
+  "passed": true
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-12T08:52:37.812591+00:00",
+  "template": "C001.trial:v1",
+  "mode": "observe",
+  "model": null,
+  "provider_error": null,
+  "turns": 14,
+  "seats": [
+    "defender",
+    "judge",
+    "prosecutor",
+    "witness"
+  ],
+  "completed": true,
+  "final_engine": "local",
+  "trial": "c6fb87ea-c1e1-4822-9ada-236d7ee3a3f0"
+}

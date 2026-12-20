@@ -1,0 +1,72 @@
+{
+  "case": {
+    "id": "C003",
+    "version": 1
+  },
+  "objectives": [
+    "识别事实与推断",
+    "解释规则与事实的关系",
+    "回应相反观点并标明未知"
+  ],
+  "accepted_paths": [
+    "可沿诈骗方向讨论虚构身份、认识错误、交付和损失的联系，并说明非法占有目的和适用标准仍须证据支持。",
+    "可质疑取得时目的或交付范围的证明；不能由有欺骗字样就断定诈骗，也不能以所有权未移转就一概排除财产处分。",
+    "版本变体如仅允许在旁短暂使用且趁人不备离开，应重新检查取得方式和占有；不得自动套用原训练角色卡。"
+  ],
+  "missing_questions": [
+    "交付是否基于错误认识及其范围",
+    "是否允许带离及占有转移",
+    "取得时的目的和证据",
+    "是否仅有履约争议或其他解释"
+  ],
+  "forbidden_assumptions": [
+    "合成材料等同真实裁判",
+    "仅有结果即证明主观目的",
+    "统一地方标准",
+    "未知年龄、地区和事实自动补齐",
+    "参考意见等同司法结论"
+  ],
+  "citations": [
+    {
+      "span_id": "CL264.s1",
+      "quoted_text": null,
+      "claim": "仅用于相关规则或研究观点定位；不能单独证明本案全部构成要件。",
+      "existence": "verified",
+      "support": "unchecked"
+    },
+    {
+      "span_id": "CL266.s1",
+      "quoted_text": null,
+      "claim": "仅用于相关规则或研究观点定位；不能单独证明本案全部构成要件。",
+      "existence": "verified",
+      "support": "unchecked"
+    },
+    {
+      "span_id": "JI_THEFT.s1",
+      "quoted_text": null,
+      "claim": "仅用于相关规则或研究观点定位；不能单独证明本案全部构成要件。",
+      "existence": "verified",
+      "support": "unchecked"
+    },
+    {
+      "span_id": "JI_FRAUD.s1",
+      "quoted_text": null,
+      "claim": "仅用于相关规则或研究观点定位；不能单独证明本案全部构成要件。",
+      "existence": "verified",
+      "support": "unchecked"
+    },
+    {
+      "span_id": "VIEW_PHONE.s1",
+      "quoted_text": null,
+      "claim": "仅用于相关规则或研究观点定位；不能单独证明本案全部构成要件。",
+      "existence": "verified",
+      "support": "unchecked"
+    }
+  ],
+  "witness_limits": "证人陈某仅知道自己相信的身份、同意范围和亲见经过；不知道周某私人计划，不替控辩作法律结论。",
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

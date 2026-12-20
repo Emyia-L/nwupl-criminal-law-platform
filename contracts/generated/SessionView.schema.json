@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "RunStatus": {
+      "enum": [
+        "created",
+        "running",
+        "waiting_input",
+        "paused",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "Stage": {
+      "enum": [
+        "preparation",
+        "opening",
+        "investigation",
+        "debate",
+        "closing",
+        "finished"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "format": "uuid",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "analysis",
+        "trial"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "case": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "speaker": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Role"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "pending_question_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Pending Question Ids",
+      "type": "array"
+    },
+    "checkpoint_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Checkpoint Id"
+    }
+  },
+  "required": [
+    "session_id",
+    "kind",
+    "status",
+    "revision",
+    "case"
+  ],
+  "title": "SessionView",
+  "type": "object"
+}

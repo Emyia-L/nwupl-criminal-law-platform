@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "anyOf": [
+        {
+          "enum": [
+            "statute",
+            "judicial_interpretation",
+            "commentary",
+            "course_material",
+            "official_case",
+            "synthetic_case",
+            "user_material"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Category"
+    },
+    "query": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "mode": {
+      "default": "auto",
+      "enum": [
+        "auto",
+        "exact",
+        "hybrid"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "source_version_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Source Version Ids",
+      "type": "array"
+    },
+    "occurred_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Occurred On"
+    },
+    "jurisdiction": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jurisdiction"
+    },
+    "limit": {
+      "default": 10,
+      "maximum": 30,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "title": "SearchRequest",
+  "type": "object"
+}

@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": {
+      "format": "uuid",
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "exercise": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "feedback": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Feedback",
+      "type": "string"
+    },
+    "knowledge_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Knowledge Ids",
+      "type": "array"
+    },
+    "revealed": {
+      "title": "Revealed",
+      "type": "boolean"
+    },
+    "answer": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Answer",
+      "type": "string"
+    },
+    "reference": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Reference",
+      "type": "string"
+    },
+    "criteria": {
+      "items": {
+        "maxLength": 24000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "result": {
+      "enum": [
+        "correct",
+        "retry",
+        "self_review"
+      ],
+      "title": "Result",
+      "type": "string"
+    },
+    "crime_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+      "title": "Crime Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "attempt_id",
+    "exercise",
+    "feedback",
+    "knowledge_ids",
+    "revealed",
+    "answer",
+    "reference",
+    "criteria",
+    "result",
+    "crime_id"
+  ],
+  "title": "Feedback",
+  "type": "object"
+}

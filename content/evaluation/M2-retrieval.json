@@ -1,0 +1,12 @@
+[
+  {"query":"刑法第264条","mode":"auto","expected":"CL264.s1"},
+  {"query":"诈骗罪","mode":"exact","expected":"CL266.s1"},
+  {"query":"VIEW_PHONE.json","mode":"exact","expected":"VIEW_PHONE.s1"},
+  {"query":"借打电话把手机拿走应当如何定性","mode":"hybrid","expected":"VIEW_PHONE.s1"},
+  {"query":"各省诈骗案件的金额标准是否有地区差别","mode":"hybrid","expected":"JI_FRAUD.s1"},
+  {"query":"有人偷偷拿走别人的财物，应当查哪条刑法","mode":"hybrid","expected":"CL264.s1"},
+  {"query":"受骗后交出了财物，查哪个条文","mode":"hybrid","expected":"CL266.s1"},
+  {"query":"各地办理盗窃案件能否考虑本地区经济发展状况","mode":"hybrid","expected":"JI_THEFT.s1"},
+  {"query":"刑法第9999条","mode":"exact","expected":null},
+  {"query":"不存在的讲义.pdf","mode":"auto","expected":null}
+]

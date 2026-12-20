@@ -1,0 +1,311 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "span_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Span Id",
+          "type": "string"
+        },
+        "quoted_text": {
+          "anyOf": [
+            {
+              "maxLength": 24000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Text"
+        },
+        "claim": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "existence": {
+          "default": "unchecked",
+          "enum": [
+            "unchecked",
+            "verified",
+            "invalid"
+          ],
+          "title": "Existence",
+          "type": "string"
+        },
+        "support": {
+          "default": "unchecked",
+          "enum": [
+            "unchecked",
+            "supports",
+            "partial",
+            "unsupported"
+          ],
+          "title": "Support",
+          "type": "string"
+        }
+      },
+      "required": [
+        "span_id",
+        "claim"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Crime": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "name": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "chapter": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Chapter",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "knowledge_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Knowledge Ids",
+          "type": "array"
+        },
+        "related_crime_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Related Crime Ids",
+          "type": "array"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "name",
+        "chapter",
+        "source_refs"
+      ],
+      "title": "Crime",
+      "type": "object"
+    },
+    "KnowledgePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "crime_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Crime Ids",
+          "type": "array"
+        },
+        "normative_explanation": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Normative Explanation",
+          "type": "string"
+        },
+        "course_viewpoint": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Course Viewpoint",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "title",
+        "crime_ids",
+        "normative_explanation",
+        "course_viewpoint",
+        "citations"
+      ],
+      "title": "KnowledgePoint",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "pending_review",
+            "published",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "crimes": {
+      "items": {
+        "$ref": "#/$defs/Crime"
+      },
+      "title": "Crimes",
+      "type": "array"
+    },
+    "knowledge_points": {
+      "items": {
+        "$ref": "#/$defs/KnowledgePoint"
+      },
+      "title": "Knowledge Points",
+      "type": "array"
+    },
+    "edition": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Edition"
+    },
+    "review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Review"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outline": {
+      "additionalProperties": {
+        "patternProperties": {
+          "^[A-Za-z0-9][A-Za-z0-9_.:-]*$": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "propertyNames": {
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "type": "object"
+      },
+      "title": "Outline",
+      "type": "object"
+    }
+  },
+  "required": [
+    "crimes",
+    "knowledge_points",
+    "edition",
+    "review",
+    "outline"
+  ],
+  "title": "CourseCatalog",
+  "type": "object"
+}

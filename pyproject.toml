@@ -1,0 +1,36 @@
+[project]
+name = "criminal-law-demo"
+version = "0.1.0"
+description = "Criminal law teaching demo: contracts, API and web workspace"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "agentscope==2.0.13",
+  "langgraph==1.3.0",
+  "langgraph-checkpoint-sqlite==3.1.3",
+  "langchain-openai==1.8.8",
+  "pydantic==2.14.4",
+  "fastapi>=0.120,<1",
+  "uvicorn>=0.30,<1",
+  "pydantic-settings>=2,<3",
+  "sqlalchemy>=2.0,<2.1",
+  "psycopg[binary]>=3.2,<4",
+  "alembic>=1.13,<2",
+  "httpx>=0.28,<1",
+  "openai==3.66.0",
+  "langchain-core>=1,<2",
+  "pypdf>=7,<8",
+  "python-multipart>=0.0.20,<1",
+  "numpy>=2,<3",
+  "python-docx>=1.2,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "openapi-spec-validator>=0.7,<0.9",
+    "httpx>=0.28,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,45 @@
+{
+  "$defs": {
+    "Access": {
+      "enum": [
+        "public",
+        "role_private",
+        "teacher_private"
+      ],
+      "title": "Access",
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "$ref": "#/$defs/Access"
+    },
+    "role": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Role"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "scope"
+  ],
+  "title": "Visibility",
+  "type": "object"
+}

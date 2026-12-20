@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-12T12:08:38.580619+00:00",
+  "checks": {
+    "matrix": true,
+    "expanded_analysis": true,
+    "training_completed": true,
+    "provider_assessment": false,
+    "evidence": true,
+    "revisit": true,
+    "analysis_docx": true,
+    "trial_docx": true,
+    "review_docx": true
+  },
+  "matrix": {
+    "crimes": 24,
+    "comparisons": 8,
+    "exercises": 72,
+    "cases": 36,
+    "court_cases": 8
+  },
+  "review_status": "pending_review",
+  "model": "deepseek-flash",
+  "model_status": 503,
+  "model_error": "MODEL_UNAVAILABLE",
+  "trial_id": "950a37db-f459-4d42-a15b-df18c76e0ca1",
+  "passed": false
+}

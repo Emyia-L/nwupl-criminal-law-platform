@@ -1,0 +1,26 @@
+{
+  "task": "T008",
+  "checked_at": "2026-12-09T05:53:18.338894+00:00",
+  "mode": "live",
+  "trace_id": "2b377c10-67c9-4864-bc9e-9d3f24761e79",
+  "span_count": 8,
+  "engines": [
+    "agentscope",
+    "langgraph"
+  ],
+  "token_usage_recorded": true,
+  "status": "passed",
+  "checks": {
+    "langgraph_real_graph": true,
+    "langgraph_structured_output": true,
+    "agentscope_real_agent": true,
+    "agentscope_structured_output": true,
+    "agentscope_direct_structured_audited": true,
+    "all_calls_persisted": true,
+    "both_shared_tool_adapters_executed": true,
+    "version_and_request_context_preserved": true,
+    "direct_structured_call_recorded": true,
+    "workflow_parents_recorded": true
+  },
+  "model": "deepseek-flash"
+}

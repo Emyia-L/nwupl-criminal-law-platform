@@ -1,0 +1,1032 @@
+{
+  "$defs": {
+    "Access": {
+      "enum": [
+        "public",
+        "role_private",
+        "teacher_private"
+      ],
+      "title": "Access",
+      "type": "string"
+    },
+    "ActionType": {
+      "enum": [
+        "speak",
+        "ask_witness",
+        "present_material",
+        "request_stage",
+        "answer"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "span_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Span Id",
+          "type": "string"
+        },
+        "quoted_text": {
+          "anyOf": [
+            {
+              "maxLength": 24000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Text"
+        },
+        "claim": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "existence": {
+          "default": "unchecked",
+          "enum": [
+            "unchecked",
+            "verified",
+            "invalid"
+          ],
+          "title": "Existence",
+          "type": "string"
+        },
+        "support": {
+          "default": "unchecked",
+          "enum": [
+            "unchecked",
+            "supports",
+            "partial",
+            "unsupported"
+          ],
+          "title": "Support",
+          "type": "string"
+        }
+      },
+      "required": [
+        "span_id",
+        "claim"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Crime": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "name": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "chapter": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Chapter",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "knowledge_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Knowledge Ids",
+          "type": "array"
+        },
+        "related_crime_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Related Crime Ids",
+          "type": "array"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "name",
+        "chapter",
+        "source_refs"
+      ],
+      "title": "Crime",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "anchors": {
+          "additionalProperties": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "title": "Anchors",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "weight",
+        "anchors"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "explicit",
+            "disputed",
+            "missing",
+            "user_supplement",
+            "hypothesis"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "material_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Material Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "status"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "KnowledgePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "crime_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Crime Ids",
+          "type": "array"
+        },
+        "normative_explanation": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Normative Explanation",
+          "type": "string"
+        },
+        "course_viewpoint": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Course Viewpoint",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "title",
+        "crime_ids",
+        "normative_explanation",
+        "course_viewpoint",
+        "citations"
+      ],
+      "title": "KnowledgePoint",
+      "type": "object"
+    },
+    "LegalSource": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "statute",
+            "judicial_interpretation",
+            "case",
+            "commentary",
+            "course_material"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "published_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published On"
+        },
+        "effective_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective On"
+        },
+        "effective_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Until"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "maxLength": 24000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jurisdiction"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "maxLength": 24000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Filename"
+        },
+        "verified_on": {
+          "format": "date",
+          "title": "Verified On",
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "passage_checked",
+            "pending_effect_check",
+            "verified_applicable"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "consolidation_note": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Consolidation Note",
+          "type": "string"
+        },
+        "spans": {
+          "items": {
+            "$ref": "#/$defs/SourceSpan"
+          },
+          "minItems": 1,
+          "title": "Spans",
+          "type": "array"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "title",
+        "kind",
+        "verified_on",
+        "verification",
+        "consolidation_note",
+        "spans"
+      ],
+      "title": "LegalSource",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "origin": {
+          "enum": [
+            "synthetic",
+            "official_source",
+            "user_supplied"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "text",
+        "visibility",
+        "origin"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "pending_review",
+            "published",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "RoleCard": {
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "instructions": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Instructions",
+          "type": "string"
+        },
+        "private_materials": {
+          "items": {
+            "$ref": "#/$defs/Material"
+          },
+          "title": "Private Materials",
+          "type": "array"
+        },
+        "may_invent_facts": {
+          "const": false,
+          "default": false,
+          "title": "May Invent Facts",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case",
+        "role",
+        "instructions",
+        "private_materials"
+      ],
+      "title": "RoleCard",
+      "type": "object"
+    },
+    "Rubric": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "role": {
+          "enum": [
+            "prosecutor",
+            "defender"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        },
+        "accepted_disagreement": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Accepted Disagreement",
+          "type": "string"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "role",
+        "criteria",
+        "accepted_disagreement"
+      ],
+      "title": "Rubric",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "locator": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "urls": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Urls",
+          "type": "array"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "locator",
+        "text"
+      ],
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "preparation",
+        "opening",
+        "investigation",
+        "debate",
+        "closing",
+        "finished"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "StageRule": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        },
+        "allowed_roles": {
+          "items": {
+            "$ref": "#/$defs/Role"
+          },
+          "minItems": 1,
+          "title": "Allowed Roles",
+          "type": "array"
+        },
+        "allowed_actions": {
+          "items": {
+            "$ref": "#/$defs/ActionType"
+          },
+          "minItems": 1,
+          "title": "Allowed Actions",
+          "type": "array"
+        },
+        "max_turns": {
+          "maximum": 40,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "completion": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Completion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "allowed_roles",
+        "allowed_actions",
+        "max_turns",
+        "completion"
+      ],
+      "title": "StageRule",
+      "type": "object"
+    },
+    "TeacherGuide": {
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "objectives": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "accepted_paths": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Accepted Paths",
+          "type": "array"
+        },
+        "missing_questions": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing Questions",
+          "type": "array"
+        },
+        "forbidden_assumptions": {
+          "items": {
+            "maxLength": 24000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Forbidden Assumptions",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "witness_limits": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Witness Limits",
+          "type": "string"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "case",
+        "objectives",
+        "accepted_paths",
+        "missing_questions",
+        "forbidden_assumptions",
+        "citations",
+        "witness_limits"
+      ],
+      "title": "TeacherGuide",
+      "type": "object"
+    },
+    "TeachingCase": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "title": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "synthetic",
+            "official_case",
+            "user_supplied"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "background": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Background",
+          "type": "string"
+        },
+        "crime_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Crime Ids",
+          "type": "array"
+        },
+        "materials": {
+          "items": {
+            "$ref": "#/$defs/Material"
+          },
+          "minItems": 1,
+          "title": "Materials",
+          "type": "array"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/Fact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "title",
+        "origin",
+        "background",
+        "crime_ids",
+        "materials",
+        "facts"
+      ],
+      "title": "TeachingCase",
+      "type": "object"
+    },
+    "TrialPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "case": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "public_material_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Public Material Ids",
+          "type": "array"
+        },
+        "role_card_refs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Role"
+          },
+          "title": "Role Card Refs",
+          "type": "object"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "rubric": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/StageRule"
+          },
+          "minItems": 1,
+          "title": "Stages",
+          "type": "array"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      },
+      "required": [
+        "ref",
+        "case",
+        "public_material_ids",
+        "role_card_refs",
+        "source_refs",
+        "rubric",
+        "stages"
+      ],
+      "title": "TrialPackage",
+      "type": "object"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    },
+    "Visibility": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/Access"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "title": "Visibility",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "expected_version": {
+      "minimum": 0,
+      "title": "Expected Version",
+      "type": "integer"
+    },
+    "content": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Crime"
+        },
+        {
+          "$ref": "#/$defs/KnowledgePoint"
+        },
+        {
+          "$ref": "#/$defs/TeachingCase"
+        },
+        {
+          "$ref": "#/$defs/TeacherGuide"
+        },
+        {
+          "$ref": "#/$defs/TrialPackage"
+        },
+        {
+          "$ref": "#/$defs/Rubric"
+        },
+        {
+          "$ref": "#/$defs/LegalSource"
+        },
+        {
+          "$ref": "#/$defs/RoleCard"
+        }
+      ],
+      "title": "Content"
+    }
+  },
+  "required": [
+    "expected_version",
+    "content"
+  ],
+  "title": "ContentDraft",
+  "type": "object"
+}

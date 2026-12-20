@@ -1,0 +1,58 @@
+{
+  "ref": {
+    "id": "C002",
+    "version": 1
+  },
+  "title": "手机取得信息不足：关键追问",
+  "origin": "synthetic",
+  "background": "本案是独立合成案例。王某称手机原在自己的柜台附近，后来由赵某带走；用户没有提供年龄、价值、交付经过或后续去向。不得把其他案例事实补入本案。",
+  "crime_ids": [
+    "CR01",
+    "CR02"
+  ],
+  "materials": [
+    {
+      "id": "C002.M1",
+      "title": "简短陈述",
+      "text": "王某：我的手机后来在赵某手里，我认为不应由他拿走。关于如何取得、是否借用、是否同意带离，原材料均未说明。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    },
+    {
+      "id": "C002.M2",
+      "title": "材料边界",
+      "text": "没有影像、价值材料或完整聊天记录。对未知问题允许回答暂时无法补充。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "facts": [
+    {
+      "id": "C002.F1",
+      "text": "王某：我的手机后来在赵某手里，我认为不应由他拿走。关于如何取得、是否借用、是否同意带离，原材料均未说明。",
+      "status": "explicit",
+      "material_ids": [
+        "C002.M1"
+      ]
+    },
+    {
+      "id": "C002.F2",
+      "text": "没有影像、价值材料或完整聊天记录。对未知问题允许回答暂时无法补充。",
+      "status": "explicit",
+      "material_ids": [
+        "C002.M2"
+      ]
+    }
+  ],
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

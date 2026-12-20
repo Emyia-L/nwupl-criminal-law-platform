@@ -1,0 +1,13 @@
+{
+  "id": "RUBRIC.core",
+  "version": 1,
+  "status": "pending_review",
+  "role_templates": {
+    "prosecutor": "RUBRIC.prosecutor",
+    "defender": "RUBRIC.defender"
+  },
+  "score_formula": "100 * sum(weight * level / 4) / sum(observed weights)",
+  "coverage_formula": "sum(observed weights) / 100",
+  "no_observation": "total=null; do not invent student performance",
+  "teacher_override": "append a superseding evaluation; never overwrite AI original"
+}

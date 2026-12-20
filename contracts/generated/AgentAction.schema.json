@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "ActionType": {
+      "enum": [
+        "speak",
+        "ask_witness",
+        "present_material",
+        "request_stage",
+        "answer"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "Stage": {
+      "enum": [
+        "preparation",
+        "opening",
+        "investigation",
+        "debate",
+        "closing",
+        "finished"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "role": {
+      "$ref": "#/$defs/Role"
+    },
+    "action": {
+      "$ref": "#/$defs/ActionType"
+    },
+    "text": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "material_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Material Ids",
+      "type": "array"
+    },
+    "span_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Span Ids",
+      "type": "array"
+    },
+    "reply_to_event_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reply To Event Id"
+    },
+    "target_role": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Role"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "requested_stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "role",
+    "action",
+    "text"
+  ],
+  "title": "AgentAction",
+  "type": "object"
+}

@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "activity": {
+      "enum": [
+        "study",
+        "exercise",
+        "analysis",
+        "trial",
+        "review"
+      ],
+      "title": "Activity",
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "message": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "activity",
+    "target",
+    "message"
+  ],
+  "title": "Activity",
+  "type": "object"
+}

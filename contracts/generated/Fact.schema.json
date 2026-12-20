@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "explicit",
+        "disputed",
+        "missing",
+        "user_supplement",
+        "hypothesis"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "material_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Material Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "text",
+    "status"
+  ],
+  "title": "Fact",
+  "type": "object"
+}

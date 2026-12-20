@@ -1,0 +1,21 @@
+{
+  "case": {
+    "id": "C003",
+    "version": 1
+  },
+  "role": "witness",
+  "instructions": "证人陈某仅知道自己相信的身份、同意范围和亲见经过；不知道周某私人计划，不替控辩作法律结论。",
+  "private_materials": [
+    {
+      "id": "C003.witness.note",
+      "title": "角色备课卡",
+      "text": "证人陈某仅知道自己相信的身份、同意范围和亲见经过；不知道周某私人计划，不替控辩作法律结论。",
+      "visibility": {
+        "scope": "role_private",
+        "role": "witness"
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "may_invent_facts": false
+}

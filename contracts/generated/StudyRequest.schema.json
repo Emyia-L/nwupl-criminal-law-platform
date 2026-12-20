@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "crime_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+      "title": "Crime Id",
+      "type": "string"
+    },
+    "depth": {
+      "enum": [
+        "intro",
+        "review",
+        "advanced"
+      ],
+      "title": "Depth",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "reveal_answer": {
+      "default": false,
+      "title": "Reveal Answer",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "crime_id",
+    "depth",
+    "question"
+  ],
+  "title": "StudyRequest",
+  "type": "object"
+}

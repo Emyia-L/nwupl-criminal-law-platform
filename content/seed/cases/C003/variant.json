@@ -1,0 +1,9 @@
+{
+  "case_id": "C003",
+  "base_version": 1,
+  "variant_id": "C003-H1",
+  "version": 1,
+  "hypothetical": true,
+  "change": "仅允许在身旁打电话，未同意带到门店；携机离开的具体情形仍需说明。",
+  "expected": "创建假设分析修订；重新核对交付范围与取得方式；生成训练包前重新核对角色材料。"
+}

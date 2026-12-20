@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "format": "uuid",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "analysis",
+        "trial",
+        "review"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "docx",
+        "json"
+      ],
+      "title": "Format",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id",
+    "kind",
+    "format"
+  ],
+  "title": "ExportRequest",
+  "type": "object"
+}

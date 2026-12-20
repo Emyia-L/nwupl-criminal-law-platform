@@ -1,0 +1,31 @@
+{
+  "ref": {
+    "id": "VIEW_PHONE",
+    "version": 1
+  },
+  "title": "以借打电话为由“骗”手机如何定性",
+  "kind": "commentary",
+  "url": "https://www.spp.gov.cn/llyj/201603/t20160328_115151.shtml",
+  "published_on": "2016-03-28",
+  "effective_on": null,
+  "verified_on": "2026-12-09",
+  "verification": "pending_effect_check",
+  "consolidation_note": "官方站点刊载的署名研究观点，不是司法解释、指导性案例或强制规则；全文与观点适用仍待教师核验。",
+  "spans": [
+    {
+      "id": "VIEW_PHONE.s1",
+      "source": {
+        "id": "VIEW_PHONE",
+        "version": 1
+      },
+      "locator": "理论研究文章，区分不同手机借用情形",
+      "text": "应当根据不同情形作不同定性",
+      "page": null
+    }
+  ],
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

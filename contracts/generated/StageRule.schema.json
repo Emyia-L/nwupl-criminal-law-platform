@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "ActionType": {
+      "enum": [
+        "speak",
+        "ask_witness",
+        "present_material",
+        "request_stage",
+        "answer"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "Stage": {
+      "enum": [
+        "preparation",
+        "opening",
+        "investigation",
+        "debate",
+        "closing",
+        "finished"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "stage": {
+      "$ref": "#/$defs/Stage"
+    },
+    "allowed_roles": {
+      "items": {
+        "$ref": "#/$defs/Role"
+      },
+      "minItems": 1,
+      "title": "Allowed Roles",
+      "type": "array"
+    },
+    "allowed_actions": {
+      "items": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "minItems": 1,
+      "title": "Allowed Actions",
+      "type": "array"
+    },
+    "max_turns": {
+      "maximum": 40,
+      "minimum": 1,
+      "title": "Max Turns",
+      "type": "integer"
+    },
+    "completion": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Completion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stage",
+    "allowed_roles",
+    "allowed_actions",
+    "max_turns",
+    "completion"
+  ],
+  "title": "StageRule",
+  "type": "object"
+}

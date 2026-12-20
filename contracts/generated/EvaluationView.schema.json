@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "ScoreItem": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "maximum": 4,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "boolean"
+        },
+        "event_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "improvement": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Improvement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "observed",
+        "event_ids",
+        "reason",
+        "improvement"
+      ],
+      "title": "ScoreItem",
+      "type": "object"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evaluation_id": {
+      "format": "uuid",
+      "title": "Evaluation Id",
+      "type": "string"
+    },
+    "trial_id": {
+      "format": "uuid",
+      "title": "Trial Id",
+      "type": "string"
+    },
+    "rubric": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ScoreItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total"
+    },
+    "coverage": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Coverage",
+      "type": "number"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    }
+  },
+  "required": [
+    "evaluation_id",
+    "trial_id",
+    "rubric",
+    "items",
+    "coverage"
+  ],
+  "title": "EvaluationView",
+  "type": "object"
+}

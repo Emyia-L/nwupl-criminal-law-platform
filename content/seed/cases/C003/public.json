@@ -1,0 +1,94 @@
+{
+  "ref": {
+    "id": "C003",
+    "version": 1
+  },
+  "title": "手机交付情形：不同解释",
+  "origin": "synthetic",
+  "background": "本案是独立合成案例。成年人周某称自己是品牌授权维修人员，向陈某出示合成工作证并要求把手机带到附近门店检测。陈某信以为真，明确同意其带离。周某带离后失联。地区与适用标准待核对，不预设最终结论。",
+  "crime_ids": [
+    "CR01",
+    "CR02"
+  ],
+  "materials": [
+    {
+      "id": "C003.M1",
+      "title": "陈某陈述摘要",
+      "text": "陈某称：我因相信周某是授权维修人员而同意他把手机带到门店检测，约定当天返还。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    },
+    {
+      "id": "C003.M2",
+      "title": "合成聊天摘要",
+      "text": "周某在交付前自称品牌授权维修人员；材料说明工作证系教学设定的虚假凭证。是否存在其他真实维修业务未查明。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    },
+    {
+      "id": "C003.M3",
+      "title": "合成带离记录",
+      "text": "周某带走手机后没有按约到达所称门店，之后无法联系；仅凭失联本身不能当然证明取得时已具非法占有目的。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    },
+    {
+      "id": "C003.M4",
+      "title": "合成价值材料",
+      "text": "教学设定手机价值人民币12000元；地区、日期及证明充分性仍需核对。",
+      "visibility": {
+        "scope": "public",
+        "role": null
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "facts": [
+    {
+      "id": "C003.F1",
+      "text": "陈某称：我因相信周某是授权维修人员而同意他把手机带到门店检测，约定当天返还。",
+      "status": "explicit",
+      "material_ids": [
+        "C003.M1"
+      ]
+    },
+    {
+      "id": "C003.F2",
+      "text": "周某在交付前自称品牌授权维修人员；材料说明工作证系教学设定的虚假凭证。是否存在其他真实维修业务未查明。",
+      "status": "explicit",
+      "material_ids": [
+        "C003.M2"
+      ]
+    },
+    {
+      "id": "C003.F3",
+      "text": "周某带走手机后没有按约到达所称门店，之后无法联系；仅凭失联本身不能当然证明取得时已具非法占有目的。",
+      "status": "explicit",
+      "material_ids": [
+        "C003.M3"
+      ]
+    },
+    {
+      "id": "C003.F4",
+      "text": "教学设定手机价值人民币12000元；地区、日期及证明充分性仍需核对。",
+      "status": "explicit",
+      "material_ids": [
+        "C003.M4"
+      ]
+    }
+  ],
+  "review": {
+    "status": "pending_review",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

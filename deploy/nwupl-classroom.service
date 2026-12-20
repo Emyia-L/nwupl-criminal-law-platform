@@ -1,0 +1,23 @@
+[Unit]
+Description=NWUPL classroom workspace
+After=postgresql.service network.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=nwuplclass
+Group=nwuplclass
+WorkingDirectory=/opt/nwupl-classroom/app
+Environment=DATABASE_URL=postgresql+psycopg:///nwuplclass
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=OPENBLAS_NUM_THREADS=1
+EnvironmentFile=-/etc/nwupl-classroom.env
+ExecStart=/opt/nwupl-classroom/env/bin/python -m uvicorn deploy.ecs_app:app --host 127.0.0.1 --port 18080 --workers 1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

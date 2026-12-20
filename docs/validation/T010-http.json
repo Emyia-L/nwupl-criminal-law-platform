@@ -1,0 +1,25 @@
+{
+  "task": "T010",
+  "checked_at": "2026-12-09T06:38:27.170784+00:00",
+  "mode": "real_http_read_only",
+  "status": "passed",
+  "checks": {
+    "server_identity_choices": true,
+    "anonymous_identity_denied_401": true,
+    "client_role_headers_do_not_elevate": true,
+    "internal_evaluator_not_a_demo_identity": true,
+    "student_teacher_catalog_denied_403": true,
+    "student_guide_denied_403": true,
+    "student_rubric_denied_403": true,
+    "teacher_can_preview_unpublished_content": true,
+    "teacher_list_excludes_role_cards": true,
+    "teacher_guide_preview": true,
+    "teacher_has_no_default_role_note_access": true,
+    "pending_cases_not_listed_as_published": true,
+    "pending_case_direct_read_denied": true,
+    "pending_package_direct_read_denied": true,
+    "unknown_training_hidden_404": true,
+    "private_responses_not_cached": true
+  },
+  "scope": "Current unpublished seed remains unpublished; frozen-seat material boundaries are separately tested in isolated PostgreSQL schemas."
+}

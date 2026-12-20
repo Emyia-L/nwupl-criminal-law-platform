@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "ScoreItem": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "maximum": 4,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "boolean"
+        },
+        "event_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "improvement": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Improvement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "observed",
+        "event_ids",
+        "reason",
+        "improvement"
+      ],
+      "title": "ScoreItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "expected_evaluation_id": {
+      "format": "uuid",
+      "title": "Expected Evaluation Id",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ScoreItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "reason": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expected_evaluation_id",
+    "items",
+    "reason"
+  ],
+  "title": "EvaluationCorrection",
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/VersionRef"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "prompt": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "model": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "rubric": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VersionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "case",
+    "sources",
+    "prompt",
+    "model"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "upload_id": {
+      "format": "uuid",
+      "title": "Upload Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "parsed",
+        "unsupported",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "material_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Material Ids",
+      "type": "array"
+    },
+    "message": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "upload_id",
+    "status",
+    "material_ids",
+    "message"
+  ],
+  "title": "UploadResult",
+  "type": "object"
+}

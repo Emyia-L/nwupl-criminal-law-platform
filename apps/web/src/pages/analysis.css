@@ -1,0 +1,8 @@
+.analysis-page label { display:block; margin:10px 0; }
+.analysis-page select, .analysis-page input[type=file] { display:block; max-width:100%; margin:4px 0; padding:6px; font:inherit; color:inherit; border:1px solid #b7c1ba; border-radius:5px; background:white; }
+.analysis-page fieldset { border:1px solid #ccd5d0; }
+.analysis-element { padding:12px 0; border-bottom:1px solid #dce2dd; }
+.analysis-element textarea { margin:6px 0; }
+.analysis-element button { margin:2px; }
+.analysis-page blockquote, .ant-drawer blockquote { margin:8px 0; padding:8px 12px; border-left:3px solid #79988b; white-space:pre-wrap; }
+.analysis-page summary { cursor:pointer; }

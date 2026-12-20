@@ -1,0 +1,29 @@
+{
+  "name": "criminal-law-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/web"],
+  "engines": {"node": ">=22.12"},
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "demo": "node scripts/dev.mjs --prepare",
+    "dev:api": "node scripts/run-api.mjs",
+    "dev:web": "npm run dev --workspace apps/web",
+    "db:local": "node scripts/database.mjs",
+    "db:migrate": "node scripts/storage.mjs migrate",
+    "db:seed": "node scripts/storage.mjs seed",
+    "db:check": "node scripts/storage.mjs check",
+    "verify:models": "node scripts/verify-models.mjs",
+    "verify:interaction": "node scripts/verify-interaction.mjs",
+    "verify:access": "node scripts/verify-access.mjs",
+    "build": "npm run build --workspace apps/web",
+    "typecheck": "npm run typecheck --workspace apps/web",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "embedded-postgres": "17.12.0-beta.19"
+  }
+}

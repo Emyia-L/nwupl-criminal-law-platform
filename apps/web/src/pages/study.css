@@ -1,0 +1,463 @@
+.study-page {
+  max-width: 1180px;
+  margin: auto;
+}
+.study-page .ant-card {
+  margin: 18px 0;
+}
+.study-page label:not(.ant-radio-wrapper) {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+.study-page details {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.study-page summary {
+  cursor: pointer;
+  margin: 6px 0;
+}
+.study-page dt {
+  font-weight: 700;
+}
+.study-page dd {
+  margin: 3px 0 10px;
+}
+.study-page table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.study-page td,
+.study-page th {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.study-page blockquote {
+  border-left: 3.5px solid var(--nwupl-crimson);
+  padding: 10px 16px;
+  margin: 10px 0;
+  background: #f8eed8;
+  border-radius: 0 3px 3px 0;
+}
+.study-page select {
+  max-width: 100%;
+  padding: 6px;
+}
+.knowledge-map {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 24px;
+  align-items: center;
+}
+.knowledge-map > strong {
+  grid-row: span 2;
+}
+.knowledge-map > div {
+  border-left: 2px solid #c6af88;
+  padding-left: 12px;
+}
+.knowledge-map > div > span {
+  margin-right: 10px;
+}
+
+/* ==========================================================================
+   ANCIENT CODEX & BAMBOO-SLIP MATERIAL COURSE & CASE LIBRARY
+   ========================================================================== */
+.mc-root .ant-card {
+  margin: 18px 0;
+}
+.mc-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mc-chapter-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+/* Carved Bamboo-Slip Chapter Tablets (竹简章签) */
+.mc-chapter-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 13px;
+  border: 1.5px solid #c3ab82;
+  border-left: 4px solid #8c6b3f;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #faf1db 0%, #f1e3c4 100%);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.mc-chapter-pill:hover {
+  border-color: var(--nwupl-crimson);
+  border-left-color: var(--nwupl-crimson);
+  background: #fffdf7;
+  transform: translateY(-1px);
+}
+
+.mc-chapter-pill.active {
+  border-color: #6b150f;
+  border-left: 4px solid #e6c680;
+  background: linear-gradient(180deg, #a2281f 0%, #7c1b14 100%);
+  box-shadow: 0 5px 14px rgba(130, 30, 22, 0.24);
+}
+
+.mc-ch-num {
+  font-family: var(--font-brush);
+  font-size: 12.5px;
+  color: #6f5940;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.mc-ch-title {
+  font-family: var(--font-brush);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f1711;
+  line-height: 1.38;
+  letter-spacing: 0.6px;
+}
+.mc-ch-count {
+  font-family: var(--font-brush);
+  font-size: 12.5px;
+  color: var(--nwupl-crimson);
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+.mc-chapter-pill.active .mc-ch-num {
+  color: #f3d699;
+}
+.mc-chapter-pill.active .mc-ch-title {
+  color: #fff9ed;
+}
+.mc-chapter-pill.active .mc-ch-count {
+  color: #fbe4dc;
+}
+
+.mc-chapter-body {
+  border-top: 1px dashed #c6af88;
+  padding-top: 16px;
+}
+.mc-chapter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.mc-chapter-header h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-brush);
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f1711;
+  letter-spacing: 1px;
+}
+.mc-chapter-desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.mc-group-block {
+  margin-bottom: 20px;
+}
+.mc-group-title {
+  margin: 12px 0 10px;
+  font-family: var(--font-brush);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--nwupl-crimson);
+  border-left: 4px solid var(--nwupl-crimson);
+  padding-left: 10px;
+  letter-spacing: 1px;
+}
+
+.mc-crime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
+  gap: 10px;
+}
+
+/* Individual Crime Codex Slip Card (古籍个罪书牌) */
+.mc-crime-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid #c6af88;
+  border-top: 2.5px solid #8c6b3f;
+  border-radius: 2px;
+  background: #fffdf7;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.mc-crime-card:hover {
+  border-color: var(--nwupl-crimson);
+  border-top-color: var(--nwupl-crimson);
+  background: #fffaf0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(130, 32, 22, 0.1);
+}
+
+.mc-crime-card.active {
+  border-color: var(--nwupl-crimson);
+  border-top: 3px solid var(--nwupl-crimson);
+  background: #faeed8;
+  box-shadow: inset 0 0 0 1px rgba(158, 39, 30, 0.35);
+}
+
+.mc-crime-title {
+  font-family: var(--font-brush);
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f1711;
+  line-height: 1.38;
+  letter-spacing: 0.5px;
+}
+.mc-crime-card.active .mc-crime-title {
+  color: var(--nwupl-crimson);
+}
+.mc-crime-sub {
+  font-size: 12px;
+  color: #6e5840;
+}
+.mc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.mc-badges .ant-tag {
+  margin-inline-end: 0;
+  font-size: 11.5px !important;
+  line-height: 18px !important;
+  padding: 0 6px !important;
+}
+
+/* Zhusilan (朱丝栏) Un-fragmented Original Statutory Scroll Box */
+.mc-overview-box {
+  background-color: #fdf7e7;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 29px,
+    rgba(158, 39, 30, 0.1) 29px,
+    rgba(158, 39, 30, 0.1) 30px
+  );
+  border: 1.5px solid #c59b76;
+  border-left: 5px solid var(--nwupl-crimson);
+  border-radius: 3px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.mc-overview-label {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--nwupl-crimson);
+  background: rgba(158, 39, 30, 0.08);
+  font-family: var(--font-brush);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nwupl-crimson);
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  border-radius: 2px;
+}
+.mc-overview-text {
+  font-family: var(--font-codex);
+  font-size: 15.5px;
+  line-height: 30px;
+  color: #1e1610;
+  white-space: pre-wrap;
+}
+
+/* Ancient Codex Commentary Folios (善本批注书叶) */
+.mc-bubble-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mc-bubble-card {
+  background: #fffdf7;
+  border: 1px solid #c9b38d;
+  border-left: 3.5px solid #8c6b3f;
+  border-radius: 3px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 6px rgba(48, 32, 16, 0.05);
+}
+.mc-bubble-title {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #d5c09b;
+  font-family: var(--font-brush);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--nwupl-crimson);
+  letter-spacing: 0.8px;
+}
+.mc-bubble-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mc-bubble-para {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.92;
+  color: #211812;
+  text-align: justify;
+  white-space: pre-wrap;
+}
+.mc-bubble-links {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #dfd0b4;
+}
+
+.mc-lesson-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-brush);
+  font-size: 17.5px;
+}
+.mc-lesson-crumb {
+  color: #6b5640;
+  font-weight: 600;
+}
+.mc-lesson-sep {
+  color: #b79f78;
+}
+.mc-lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.mc-related-box {
+  background: #f6ebd3;
+  border: 1px solid #cbb58e;
+  border-radius: 3px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mc-related-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+/* Case Library Filter & Rows */
+.mc-crime-filter-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: #f5ead2;
+  border: 1px solid #c6af88;
+  border-radius: 3px;
+}
+.mc-filter-label {
+  font-family: var(--font-brush);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--nwupl-crimson);
+  padding-top: 3px;
+  flex: none;
+}
+.mc-case-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mc-case-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 15px;
+  border: 1px solid #c6af88;
+  border-left: 3.5px solid #8c6b3f;
+  border-radius: 2px;
+  background: #fffdf7;
+  transition: all 0.14s ease;
+}
+.mc-case-row:hover {
+  border-color: var(--nwupl-crimson);
+  border-left-color: var(--nwupl-crimson);
+  background: #fffaf0;
+}
+.mc-case-row.active {
+  border-color: var(--nwupl-crimson);
+  border-left: 4px solid var(--nwupl-crimson);
+  background: #faeed8;
+}
+.mc-case-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 240px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.mc-case-row-title {
+  font-family: var(--font-brush);
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f1711;
+  line-height: 1.45;
+}
+.mc-case-crimes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc-case-crimes .ant-tag {
+  margin-inline-end: 0;
+  cursor: pointer;
+}
+.mc-topic-idx {
+  flex: none;
+  font-family: var(--font-brush);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nwupl-crimson);
+  background: #faebe6;
+  border: 1px solid rgba(158, 39, 30, 0.5);
+  border-radius: 2px;
+  padding: 1px 7px;
+}

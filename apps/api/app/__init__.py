@@ -1,0 +1,1 @@
+"""Criminal law teaching application."""

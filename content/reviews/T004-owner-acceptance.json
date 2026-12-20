@@ -1,0 +1,12 @@
+{
+  "task_id": "T004",
+  "decision": "accepted_for_demo_iteration",
+  "accepted_on": "2026-12-09",
+  "reviewer_id": "project_owner",
+  "reviewer_display": "本轮用户，项目负责人",
+  "authorization": "先通过，后续有问题再迭代",
+  "scope": ["C001 v1", "C002 v1", "C003 v1", "12 role cards", "2 role rubrics and core rules"],
+  "professional_teacher_signoff": false,
+  "publication_performed": false,
+  "follow_up": ["T011继续核验法源效力与适用背景", "教师专业审校与评分校准后续迭代", "T036实现正式审核发布门禁"]
+}

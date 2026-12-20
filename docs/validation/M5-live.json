@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-12T08:52:37.803555+00:00",
+  "template": "C001.trial:v1",
+  "mode": "observe",
+  "model": "deepseek-flash",
+  "provider_error": "MODEL_UNAVAILABLE",
+  "turns": 14,
+  "seats": [
+    "defender",
+    "judge",
+    "prosecutor",
+    "witness"
+  ],
+  "completed": true,
+  "final_engine": "local",
+  "trial": "fb556974-c159-4f93-8e45-c14cd3fd6c85"
+}

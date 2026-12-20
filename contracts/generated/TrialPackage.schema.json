@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "ActionType": {
+      "enum": [
+        "speak",
+        "ask_witness",
+        "present_material",
+        "request_stage",
+        "answer"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "pending_review",
+            "published",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "Stage": {
+      "enum": [
+        "preparation",
+        "opening",
+        "investigation",
+        "debate",
+        "closing",
+        "finished"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "StageRule": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        },
+        "allowed_roles": {
+          "items": {
+            "$ref": "#/$defs/Role"
+          },
+          "minItems": 1,
+          "title": "Allowed Roles",
+          "type": "array"
+        },
+        "allowed_actions": {
+          "items": {
+            "$ref": "#/$defs/ActionType"
+          },
+          "minItems": 1,
+          "title": "Allowed Actions",
+          "type": "array"
+        },
+        "max_turns": {
+          "maximum": 40,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "completion": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Completion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "allowed_roles",
+        "allowed_actions",
+        "max_turns",
+        "completion"
+      ],
+      "title": "StageRule",
+      "type": "object"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ref": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "case": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "public_material_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Public Material Ids",
+      "type": "array"
+    },
+    "role_card_refs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/VersionRef"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Role"
+      },
+      "title": "Role Card Refs",
+      "type": "object"
+    },
+    "source_refs": {
+      "items": {
+        "$ref": "#/$defs/VersionRef"
+      },
+      "title": "Source Refs",
+      "type": "array"
+    },
+    "rubric": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/StageRule"
+      },
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "review": {
+      "$ref": "#/$defs/Review"
+    }
+  },
+  "required": [
+    "ref",
+    "case",
+    "public_material_ids",
+    "role_card_refs",
+    "source_refs",
+    "rubric",
+    "stages"
+  ],
+  "title": "TrialPackage",
+  "type": "object"
+}

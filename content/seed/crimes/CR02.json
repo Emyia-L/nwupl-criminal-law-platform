@@ -1,0 +1,21 @@
+{
+  "ref": {
+    "id": "CR02",
+    "version": 1
+  },
+  "name": "诈骗罪",
+  "chapter": "侵犯财产罪",
+  "source_refs": [
+    {
+      "id": "CL266",
+      "version": 1
+    }
+  ],
+  "knowledge_ids": [],
+  "related_crime_ids": [],
+  "review": {
+    "status": "draft",
+    "reviewer_id": null,
+    "reviewed_at": null
+  }
+}

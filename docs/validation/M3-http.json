@@ -1,0 +1,14 @@
+{
+  "task": "M3",
+  "checked_at": "2026-12-12T08:09:54.238399+00:00",
+  "edition": 1,
+  "review": "pending_review",
+  "scope": "read_only_http",
+  "checks": {
+    "card_has_points_and_exercises": true,
+    "answer_key_withheld": true,
+    "student_review_denied": true,
+    "comparison_has_evidence": true
+  },
+  "passed": true
+}

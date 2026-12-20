@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-09T05:36:10.060519+00:00",
+  "task": "T007",
+  "revision": "0001",
+  "status": "passed",
+  "checks": {
+    "migration_at_0001": true,
+    "all_17_business_tables_present": true,
+    "all_seed_versions_present": true,
+    "seed_projections_present": true
+  },
+  "row_counts": {
+    "demo_users": 3,
+    "content_versions": 32,
+    "content_links": 55,
+    "source_spans": 5,
+    "materials": 22,
+    "citation_links": 12,
+    "content_acceptances": 1,
+    "analysis_sessions": 0,
+    "analysis_revisions": 0,
+    "trial_sessions": 0,
+    "trial_events": 0,
+    "trial_checkpoints": 0,
+    "role_snapshots": 0,
+    "evaluations": 0,
+    "evaluation_evidence": 0,
+    "learning_records": 0,
+    "import_runs": 2
+  },
+  "content_statuses": {
+    "draft": 2,
+    "pending_review": 30
+  },
+  "content_kinds": {
+    "teacher_guide": 3,
+    "rubric": 2,
+    "source": 5,
+    "case": 3,
+    "rubric_policy": 1,
+    "case_variant": 1,
+    "crime": 2,
+    "trial_package": 3,
+    "role_card": 12
+  },
+  "scope": "Storage only; authentication, domain services and Agent workflow execution remain future tasks."
+}

@@ -1,0 +1,45 @@
+{
+  "$defs": {
+    "RunStatus": {
+      "enum": [
+        "created",
+        "running",
+        "waiting_input",
+        "paused",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "format": "uuid",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "events_url": {
+      "title": "Events Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id",
+    "status",
+    "revision",
+    "events_url"
+  ],
+  "title": "Accepted",
+  "type": "object"
+}

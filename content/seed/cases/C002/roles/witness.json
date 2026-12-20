@@ -1,0 +1,21 @@
+{
+  "case": {
+    "id": "C002",
+    "version": 1
+  },
+  "role": "witness",
+  "instructions": "证人王某只能复述M1中已提供信息；对空缺明确说材料未提供，不以证人角色自动填补本案设定空白。",
+  "private_materials": [
+    {
+      "id": "C002.witness.note",
+      "title": "角色备课卡",
+      "text": "证人王某只能复述M1中已提供信息；对空缺明确说材料未提供，不以证人角色自动填补本案设定空白。",
+      "visibility": {
+        "scope": "role_private",
+        "role": "witness"
+      },
+      "origin": "synthetic"
+    }
+  ],
+  "may_invent_facts": false
+}

@@ -1,0 +1,191 @@
+{
+  "$defs": {
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "prompt": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "model": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "case",
+        "sources",
+        "prompt",
+        "model"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "judge",
+        "prosecutor",
+        "defender",
+        "witness"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "RunStatus": {
+      "enum": [
+        "created",
+        "running",
+        "waiting_input",
+        "paused",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "Stage": {
+      "enum": [
+        "preparation",
+        "opening",
+        "investigation",
+        "debate",
+        "closing",
+        "finished"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "owner_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "package": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "mode": {
+      "enum": [
+        "observe",
+        "student_prosecutor",
+        "student_defender"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    },
+    "stage": {
+      "$ref": "#/$defs/Stage"
+    },
+    "speaker": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Role"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "generation": {
+      "minimum": 0,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "student_role": {
+      "anyOf": [
+        {
+          "enum": [
+            "prosecutor",
+            "defender"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Student Role"
+    }
+  },
+  "required": [
+    "id",
+    "owner_id",
+    "package",
+    "manifest",
+    "mode",
+    "status",
+    "stage",
+    "speaker",
+    "revision",
+    "generation",
+    "student_role"
+  ],
+  "title": "TrialSession",
+  "type": "object"
+}

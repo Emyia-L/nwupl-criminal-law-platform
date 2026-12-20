@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "package": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "mode": {
+      "enum": [
+        "observe",
+        "student_prosecutor",
+        "student_defender"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "engine": {
+      "default": "local",
+      "enum": [
+        "local",
+        "agentscope"
+      ],
+      "title": "Engine",
+      "type": "string"
+    },
+    "selected_material_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selected Material Ids"
+    },
+    "analysis_revision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VersionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fact_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Fact Ids",
+      "type": "array"
+    },
+    "reviewed_script": {
+      "default": false,
+      "title": "Reviewed Script",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "package",
+    "mode"
+  ],
+  "title": "CourtStart",
+  "type": "object"
+}

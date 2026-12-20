@@ -1,0 +1,850 @@
+/* =========================================================================
+   ANCIENT CODEX & BAMBOO-SLIP HOMEPAGE PAVILIONS
+   ========================================================================= */
+
+.dpm-home {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 16px;
+}
+
+/* Scroll-reveal cascade */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal='left'] {
+  transform: translateX(-20px);
+}
+[data-reveal='right'] {
+  transform: translateX(20px);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* -------------------------------------------------------------------------
+   1. CODEX HEADER PLAQUE (卷首古籍题名匾)
+   ------------------------------------------------------------------------- */
+.codex-hero-banner {
+  border: 2px solid #2b2017;
+  outline: 1px solid rgba(158, 39, 30, 0.42);
+  outline-offset: -7px;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 85% 45%, rgba(212, 168, 87, 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, #faf2de 0%, #f5e9ce 100%);
+  padding: 26px 32px;
+  box-shadow: 0 10px 28px rgba(48, 32, 16, 0.08);
+}
+
+.codex-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.codex-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.codex-cinnabar-tag {
+  padding: 2px 10px;
+  border: 1.5px solid #9e271e;
+  background: #9e271e;
+  color: #fff9ec;
+  font-family: var(--font-brush);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: 2px;
+}
+
+.codex-bamboo-tag {
+  padding: 2px 10px;
+  border: 1px solid #b58d52;
+  background: #efe0be;
+  color: #4f3922;
+  font-family: var(--font-brush);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border-radius: 2px;
+}
+
+.codex-hero-title {
+  margin: 4px 0 12px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-brush) !important;
+  font-size: clamp(32px, 3.6vw, 44px) !important;
+  color: #1c140e !important;
+  letter-spacing: 5px !important;
+}
+.codex-hero-title::after {
+  display: none !important;
+}
+
+.codex-title-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #b3271d;
+  border-radius: 2px;
+  background: rgba(179, 39, 29, 0.1);
+  color: #b3271d;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  transform: rotate(-3deg);
+}
+
+.codex-hero-desc {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.88;
+  color: #3f3022;
+  max-width: 680px;
+}
+
+.codex-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.codex-replay-btn {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px dashed #8a6c42;
+  border-radius: 2px;
+  background: #fbf4e3;
+  color: #5b4429;
+  font-family: var(--font-brush);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.codex-replay-btn:hover {
+  border-style: solid;
+  border-color: #9e271e;
+  color: #9e271e;
+  background: #fffdf7;
+}
+
+.codex-hero-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border-left: 1px dashed #c8b18a;
+}
+
+.codex-hero-beast {
+  width: 175px;
+  height: 190px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(28, 20, 12, 0.12));
+}
+
+.codex-hero-calligraphy {
+  display: flex;
+  gap: 10px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-brush);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #241a12;
+  border-right: 1.5px solid rgba(158, 39, 30, 0.4);
+  padding-right: 10px;
+}
+
+/* -------------------------------------------------------------------------
+   2. PAVILION I — 辨法明罪 (罪名学习)
+   ------------------------------------------------------------------------- */
+.dpm-pavilion-card {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #fbf5e6;
+  border: 1.5px solid #bfa77f;
+  border-top: 3px solid #9e271e;
+  box-shadow: var(--shadow-card);
+}
+
+.dpm-vertical-plaque {
+  background: linear-gradient(180deg, #9e271e 0%, #6d1710 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 10px;
+  border-right: 1.5px solid #d4a857;
+}
+
+.dpm-vertical-plaque.gold {
+  background: rgba(212, 168, 87, 0.16);
+  border: 1px solid rgba(212, 168, 87, 0.5);
+  border-radius: 2px;
+  padding: 20px 14px;
+}
+
+.dpm-plaque-num {
+  font-family: var(--font-brush);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #f3d599;
+  border: 1px solid rgba(243, 213, 153, 0.5);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.dpm-vertical-plaque strong {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-brush);
+  font-size: 23px;
+  letter-spacing: 8px;
+  color: #fff9ec;
+}
+
+.dpm-pavilion-main {
+  padding: 24px 28px;
+}
+
+.dpm-pavilion-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.dpm-kicker {
+  display: block;
+  font-family: var(--font-brush);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #8c6224;
+  margin-bottom: 3px;
+}
+.dpm-kicker.gold-text {
+  color: #e6c580;
+}
+
+.dpm-pavilion-main h2,
+.dpm-scroll-panel h2,
+.dpm-research-header h2,
+.dpm-court-copy h2 {
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f1711;
+  letter-spacing: 1.5px;
+}
+
+.dpm-pavilion-lead {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #463626;
+}
+
+.dpm-stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  background: #f3e7cd;
+  border: 1px solid #cbb48d;
+}
+
+.dpm-stats-ribbon > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px dashed #bfa67d;
+}
+.dpm-stats-ribbon > div:last-child {
+  border-right: none;
+}
+
+.dpm-stats-ribbon strong {
+  font-family: var(--font-brush);
+  font-size: 27px;
+  color: #9e271e;
+  line-height: 1.15;
+}
+
+.dpm-stats-ribbon span {
+  font-family: var(--font-brush);
+  font-size: 13px;
+  color: #5c4833;
+  margin-top: 2px;
+}
+
+.dpm-chapter-scroll-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.dpm-chapter-tablet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 2px;
+  background: #fffdf7;
+  border: 1px solid #c6af88;
+  border-left: 3.5px solid #8c6b3f;
+  transition: all 0.16s ease;
+}
+
+.dpm-chapter-tablet:hover {
+  border-color: #9e271e;
+  border-left-color: #9e271e;
+  background: #fffaf0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(130, 32, 22, 0.1);
+}
+
+.dpm-tablet-num {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: #faebe6;
+  border: 1px solid rgba(158, 39, 30, 0.5);
+  font-family: var(--font-brush);
+  font-size: 13px;
+  font-weight: 700;
+  color: #9e271e;
+}
+
+.dpm-tablet-body {
+  flex: 1;
+  min-width: 0;
+}
+.dpm-tablet-body strong {
+  display: block;
+  font-family: var(--font-brush);
+  font-size: 16px;
+  color: #1f1711;
+}
+.dpm-tablet-body small {
+  font-size: 12px;
+  color: #6f5a43;
+}
+.dpm-tablet-arrow {
+  color: #9e271e;
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------------------------
+   3. PAVILION II — TWIN SCROLLS (典案 & 实时案例抓取)
+   ------------------------------------------------------------------------- */
+.dpm-twin-pavilions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.dpm-scroll-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px;
+  border-radius: 3px;
+  background: #fbf5e6;
+  border: 1.5px solid #bfa77f;
+  border-top: 3px solid #9e271e;
+  box-shadow: var(--shadow-card);
+}
+
+.dpm-scroll-panel.crimson-theme {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(212, 168, 87, 0.16) 0%, transparent 48%),
+    linear-gradient(145deg, #6e1c16 0%, #3d0f0b 100%);
+  border-color: #631610;
+  border-top-color: #d4a857;
+  color: #f6e9d2;
+}
+
+.dpm-scroll-panel.crimson-theme h2 {
+  color: #fff7e6;
+}
+
+.dpm-panel-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.dpm-panel-ornament .dpm-kicker {
+  margin-bottom: 0;
+}
+
+.dpm-seal-mini {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: #9e271e;
+  color: #fff8eb;
+  font-family: var(--font-brush);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.dpm-seal-mini.gold {
+  background: rgba(212, 168, 87, 0.22);
+  border: 1px solid rgba(212, 168, 87, 0.6);
+  color: #fde6b2;
+}
+
+.dpm-scroll-panel p {
+  margin: 10px 0 14px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #463626;
+}
+.dpm-scroll-panel.crimson-theme p {
+  color: #ead7bc;
+}
+
+.dpm-feature-list {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.5px;
+  color: #5b4733;
+  line-height: 1.7;
+}
+.dpm-feature-list.light {
+  color: #f0dfC6;
+}
+
+.dpm-panel-footer {
+  margin-top: auto;
+}
+
+/* -------------------------------------------------------------------------
+   4. PAVILION III — 寻章稽典 (四大权威法律检索平台)
+   ------------------------------------------------------------------------- */
+.dpm-research-palace {
+  padding: 26px 28px;
+  border-radius: 3px;
+  background: #fbf5e6;
+  border: 1.5px solid #bfa77f;
+  border-top: 3px solid #9c6e27;
+  box-shadow: var(--shadow-card);
+}
+
+.dpm-research-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.dpm-research-header p {
+  margin: 8px 0 0;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #4b3a29;
+}
+
+.dpm-quick-search {
+  display: flex;
+  gap: 8px;
+  width: min(100%, 400px);
+}
+
+.dpm-quick-search input {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 2px;
+  border: 1.5px solid #bfa77f;
+  background: #fffdf7;
+  font-family: var(--font-codex);
+  font-size: 13.5px;
+  color: #211812;
+  outline: none;
+}
+.dpm-quick-search input:focus {
+  border-color: #9e271e;
+}
+
+.dpm-quick-search button {
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid #6b150f;
+  border-radius: 2px;
+  background: #9e271e;
+  color: #fff9ec;
+  font-family: var(--font-brush);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dpm-quick-search button:hover {
+  background: #b52f24;
+}
+
+.dpm-db-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dpm-db-pillar {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px;
+  border-radius: 2px;
+  background: #fffdf7;
+  border: 1px solid #c6af88;
+  border-top: 3px solid #8c6b3f;
+  transition: all 0.18s ease;
+}
+.dpm-db-pillar:hover {
+  border-color: #9e271e;
+  border-top-color: #9e271e;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(130, 32, 22, 0.1);
+}
+
+.dpm-db-tag {
+  align-self: flex-start;
+  font-family: var(--font-brush);
+  font-size: 12px;
+  font-weight: 700;
+  color: #784f17;
+  background: #f5e7c6;
+  border: 1px solid #c39d5c;
+  padding: 1px 8px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.dpm-db-pillar h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-brush);
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #1f1711;
+}
+
+.dpm-db-pillar p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5a4734;
+  flex: 1;
+}
+
+.dpm-db-go {
+  font-family: var(--font-brush);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #9e271e;
+}
+
+/* -------------------------------------------------------------------------
+   5. PAVILION IV — 丹墀听讼 (全屏模拟法庭)
+   ------------------------------------------------------------------------- */
+.dpm-court-banner {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  padding: 30px 34px;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(212, 168, 87, 0.16) 0%, transparent 52%),
+    linear-gradient(135deg, #2d1610 0%, #591812 55%, #24100b 100%);
+  border: 2px solid #8a342e;
+  color: #fbf2e3;
+  box-shadow: 0 14px 36px rgba(42, 16, 10, 0.22);
+}
+
+.dpm-court-xiezhi-watermark {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.dpm-court-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.dpm-court-copy h2 {
+  color: #fff7e8;
+  margin-bottom: 10px;
+}
+
+.dpm-court-copy p {
+  margin: 0 0 20px;
+  max-width: 720px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #ead7c0;
+}
+
+.dpm-court-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* -------------------------------------------------------------------------
+   6. PAVILION V — 杏坛讲席 & SHARED CODEX BUTTONS
+   ------------------------------------------------------------------------- */
+.dpm-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.dpm-section-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bfa77f, transparent);
+}
+.dpm-section-divider strong {
+  font-family: var(--font-brush);
+  font-size: 19px;
+  color: #8f1f17;
+  letter-spacing: 2px;
+}
+
+.dpm-academy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dpm-academy-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 3px;
+  background: #fbf5e6;
+  border: 1.5px solid #bfa77f;
+  border-left: 4px solid #9e271e;
+  transition: all 0.16s ease;
+}
+.dpm-academy-card:hover {
+  border-color: #9e271e;
+  background: #fffdf7;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.dpm-academy-mark {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  background: #faebe6;
+  border: 1.5px solid #9e271e;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-brush);
+  font-size: 17px;
+  font-weight: 700;
+  color: #9e271e;
+}
+
+.dpm-academy-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-brush);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1711;
+}
+
+.dpm-academy-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.72;
+  color: #584532;
+}
+
+/* Shared Codex Buttons */
+.dpm-crimson-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 2px;
+  border: 1px solid #6b150f;
+  background: linear-gradient(180deg, #ad2d22 0%, #861d15 100%);
+  color: #fff9ec;
+  font-family: var(--font-brush);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 208, 0.25), 0 4px 12px rgba(134, 29, 21, 0.24);
+  transition: all 0.16s ease;
+}
+.dpm-crimson-btn:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #bf3428 0%, #9b231a 100%);
+  transform: translateY(-1px);
+}
+
+.dpm-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 2px;
+  border: 1.5px solid #9e271e;
+  color: #9e271e;
+  background: #fffdf7;
+  font-family: var(--font-brush);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.16s ease;
+}
+.dpm-outline-btn:hover {
+  background: #9e271e;
+  color: #fff9ec;
+}
+
+.dpm-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 2px;
+  border: 1px solid #a17429;
+  background: linear-gradient(180deg, #ebd094 0%, #c89844 100%);
+  color: #2b130a;
+  font-family: var(--font-brush);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  transition: all 0.16s ease;
+}
+.dpm-gold-btn:hover {
+  color: #1a0904;
+  filter: brightness(1.05);
+}
+
+.dpm-ghost-light-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 2px;
+  border: 1px solid rgba(226, 190, 120, 0.55);
+  color: #fbeed7;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-brush);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.16s ease;
+}
+.dpm-ghost-light-btn:hover {
+  color: #ffffff;
+  background: rgba(226, 190, 120, 0.18);
+}
+
+@media (max-width: 1040px) {
+  .codex-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .codex-hero-illustration {
+    border-left: none;
+    border-top: 1px dashed #c8b18a;
+    padding-top: 16px;
+  }
+  .dpm-chapter-scroll-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dpm-twin-pavilions {
+    grid-template-columns: 1fr;
+  }
+  .dpm-db-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dpm-academy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .dpm-pavilion-card {
+    grid-template-columns: 1fr;
+  }
+  .dpm-vertical-plaque {
+    flex-direction: row;
+    padding: 12px 18px;
+    border-right: none;
+    border-bottom: 1px solid #d4a857;
+  }
+  .dpm-vertical-plaque strong {
+    writing-mode: horizontal-tb;
+    letter-spacing: 4px;
+    font-size: 18px;
+  }
+  .dpm-stats-ribbon {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dpm-chapter-scroll-grid,
+  .dpm-db-pillars {
+    grid-template-columns: 1fr;
+  }
+  .dpm-court-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "VersionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "package": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "case": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "review_status": {
+      "enum": [
+        "draft",
+        "pending_review",
+        "published",
+        "archived"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "public_material_ids": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+        "type": "string"
+      },
+      "title": "Public Material Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "package",
+    "case",
+    "review_status",
+    "public_material_ids"
+  ],
+  "title": "TrialPackageView",
+  "type": "object"
+}
